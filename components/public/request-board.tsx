@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { ArrowRight, MapPin, CalendarDays, Clock, Droplet } from "lucide-react";
 import { Empty, formatDate, formatTime } from "../ui";
+import { Badge } from "../ui/badge";
 import type { DonationRequest } from "@/lib/types";
 type PublicRequest = Pick<
   DonationRequest,
@@ -63,9 +64,9 @@ export function RequestCards({
           {visibleItems.map((r) => (
             <article className="request-card" key={r.id}>
               <div className="card-top">
-                <span className="blood-badge">
+                <Badge className="blood-badge">
                   <Droplet size={16} /> {r.bloodGroup}
-                </span>
+                </Badge>
                 <span className="status">Pending</span>
               </div>
               <h2>{r.recipientName}</h2>

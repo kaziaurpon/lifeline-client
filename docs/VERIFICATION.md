@@ -6,21 +6,21 @@ This is a development preview. PASS means the stated item was checked in the sco
 | --- | --- | --- |
 | Original prompt saved and progress/design documented | PASS | Compared prompt copy and read the project documents |
 | Next App Router, TypeScript, Tailwind | PASS | Clean install, lint, typecheck and production build |
-| shadcn/ui | FAIL | A custom shadcn-style Button uses Radix Slot and CVA. The full requested component set was not installed |
+| shadcn/ui | PASS | Installed shadcn input, textarea, label and badge components and integrated them into public forms and cards |
 | Framer Motion and reduced motion | PASS | Hero uses useReducedMotion; CSS has a reduced-motion rule |
 | Recharts | PASS | Dashboard charts render with daily, weekly and monthly controls |
-| Express, TypeScript, MongoDB driver, Zod, central errors and modular routes | PASS | Server lint, build, unit tests; MongoDB connection not tested |
+| Express, TypeScript, MongoDB driver, Zod, central errors and modular routes | PASS | Server lint, build, unit tests; Local MongoDB integration passed |
 | BetterAuth, MongoDB adapter, JWT and database-backed roles/status | FAIL | Account service and authorization are not implemented |
 | Admin promotion script | FAIL | Seed script creates sample profiles only |
 | Registration and login | FAIL | Forms render; real account submission is unavailable |
 | ImageBB avatar upload | FAIL | Image service tested with a mock; registration upload is not connected |
 | Full Bangladesh district/upazila dataset and filtering | PASS | Imported 64 district and 497 upstream upazila records; browser selected Dhaka and Dhamrai |
 | Home, navigation, hero, features and footer X mark | PASS | Browser inspected at 360, 768 and 1440 pixels |
-| Contact form and database storage | FAIL | Browser submitted to local file storage successfully. MongoDB persistence was not tested |
-| Contact phone | FAIL | Optional environment value supported; no phone supplied |
+| Contact form and database storage | PASS | Browser submitted locally; real local MongoDB integration verified persistence |
+| Contact phone | PASS | Supplied public number +8801906118361 configured with environment override |
 | Pending request cards and login return | FAIL | Browser tested demo cards and return through demo entry. Real login is unavailable |
 | Search and PDF | PASS | Browser selected A+, Dhaka, Dhamrai, saw fictional matches and downloaded PDF |
-| Private request details and atomic acceptance | FAIL | Demo modal and local status change tested. Conditional MongoDB workflow exists but is not connected or tested against MongoDB |
+| Private request details and atomic acceptance | FAIL | Demo modal and local status change tested. Conditional MongoDB workflow passed local integration tests including simultaneous acceptance; private routes remain unconnected |
 | Funding table and pagination | FAIL | Demo funding table, pagination and local contribution save verified in browser; no real funding API |
 | Stripe Checkout and verified unique payments | FAIL | Stripe service and paid-session conversion tested with fixtures; no connected checkout or live payment |
 | Responsive dashboard and mobile drawer | PASS | Layout inspected at 360, 768 and 1440 pixels; desktop dashboard and local reload tested |
@@ -46,7 +46,7 @@ This is a development preview. PASS means the stated item was checked in the sco
 
 ## Local checks
 
-Client and server passed clean installation with `npm ci --legacy-peer-deps`, lint, typecheck and production builds. Eight server unit tests passed. The seed dry run passed. Stripe session conversion and image upload were checked with local fixtures. No external payment or upload was performed.
+Client and server passed clean installation with `npm ci --legacy-peer-deps`, lint, typecheck and production builds. Eight server unit tests and the local MongoDB integration test passed. MongoDB integration covered request creation, updates, concurrent acceptance, completion, deletion, contact persistence, donor search and funding listing. The seed dry run passed. Stripe session conversion and image upload were checked with local fixtures. No external payment or upload was performed.
 
 ## Requested links and credentials
 

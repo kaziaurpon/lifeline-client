@@ -12,6 +12,7 @@ import { Button } from "./ui/button";
 import { HeroArt } from "./hero-art";
 import { ContactForm } from "./public/contact-form";
 export function Home() {
+  const contactPhone = process.env.NEXT_PUBLIC_CONTACT_PHONE || "+8801906118361";
   return (
     <>
       <section className="hero wrap">
@@ -124,13 +125,7 @@ export function Home() {
           <p>Have a question about Lifeline? Send our team a message.</p>
           <div className="contact-details">
             <Phone size={16} />{" "}
-            {process.env.NEXT_PUBLIC_CONTACT_PHONE ? (
-              <a href={"tel:" + process.env.NEXT_PUBLIC_CONTACT_PHONE}>
-                {process.env.NEXT_PUBLIC_CONTACT_PHONE}
-              </a>
-            ) : (
-              "Contact phone has not been configured."
-            )}
+            <a href={"tel:" + contactPhone}>{contactPhone}</a>
           </div>
           <ContactForm />
         </div>

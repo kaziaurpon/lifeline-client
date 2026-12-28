@@ -2,6 +2,9 @@
 import { useState, type FormEvent } from "react";
 import { Send } from "lucide-react";
 import { Toast } from "../ui";
+import { Input } from "../ui/input";
+import { Textarea } from "../ui/textarea";
+import { Label } from "../ui/label";
 export function ContactForm() {
   const [msg, setMsg] = useState("");
   const [busy, setBusy] = useState(false);
@@ -27,29 +30,29 @@ export function ContactForm() {
   }
   return (
     <form className="form-grid" onSubmit={submit}>
-      <label>
+      <Label>
         Name
-        <input name="name" required placeholder="Your name" />
-      </label>
-      <label>
+        <Input name="name" required placeholder="Your name" />
+      </Label>
+      <Label>
         Email
-        <input
+        <Input
           name="email"
           type="email"
           required
           placeholder="you@example.com"
         />
-      </label>
-      <label className="full">
+      </Label>
+      <Label className="full">
         Message
-        <textarea
+        <Textarea
           name="message"
           required
           minLength={10}
           placeholder="How can we help?"
           rows={3}
         />
-      </label>
+      </Label>
       <div className="full">
         <button className="btn primary" disabled={busy}>
           {busy ? "Sending…" : "Send message"} <Send size={16} />
