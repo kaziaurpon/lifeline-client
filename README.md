@@ -27,8 +27,12 @@ Use `npm run lint`, `npm run typecheck` and `npm run build` for checks. Run the 
 
 ## Deployment
 
-The client can be imported as a separate Vercel project. Set `API_URL` to the deployed server origin before building. The current app remains a preview until the missing integrations are completed. See the \`docs/DEPLOYMENT.md\` for the deployment sequence.
+The client can be imported as a separate Vercel project. Set `API_URL` to the deployed server origin before building. The current app remains a preview until the missing integrations are completed. See the `docs/DEPLOYMENT.md` for the deployment sequence.
 
 ## Location data
 
 Bangladesh district and upazila data comes from [nuhil/bangladesh-geocode](https://github.com/nuhil/bangladesh-geocode). See `data/LICENSE-bangladesh-geocode.txt` for attribution and license information.
+
+## Verification
+
+See [the verification report](docs/VERIFICATION.md) for tested flows and outstanding integrations. The demo workspace does not create real accounts.
