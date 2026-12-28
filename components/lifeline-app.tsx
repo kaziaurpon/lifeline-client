@@ -12,7 +12,6 @@ import {
   MapPin,
   CalendarDays,
   Clock,
-  Wallet,
 } from "lucide-react";
 import { Brand } from "./brand";
 import { Home } from "./home";
@@ -22,6 +21,7 @@ import { RequestCards } from "./public/request-board";
 import { DonorSearch } from "./public/donor-search";
 import { Eligibility } from "./public/eligibility";
 import { Dashboard, Dialog } from "./dashboard";
+import { Funding } from "./public/funding";
 import { Empty, formatDate, formatTime, Toast } from "./ui";
 import { useDemo } from "@/lib/demo";
 import type { DemoUser, DonationRequest } from "@/lib/types";
@@ -185,6 +185,9 @@ function Details({
           <Clock size={17} />
           {formatTime(r.time)}
         </div>
+        <p>Location · {r.upazila}, {r.district}</p>
+        <p>Status · {r.status}</p>
+        {r.status === "inprogress" && <p>Donor · {r.donorName} · {r.donorEmail}</p>}
         <h2>Request message</h2>
         <p>{r.message}</p>
         <p>
@@ -230,49 +233,6 @@ function Details({
     </main>
   );
 }
-function Funding() {
-  const [notice, setNotice] = useState("");
-  return (
-    <main className="wrap page">
-      <div className="section-heading">
-        <div>
-          <div className="eyebrow">
-            <span className="eyebrow-line" /> COMMUNITY SUPPORT
-          </div>
-          <h1>Funding</h1>
-        </div>
-        <button
-          className="btn primary"
-          onClick={() =>
-            setNotice("Stripe Checkout is not connected in this build.")
-          }
-        >
-          <Wallet size={17} /> Give Fund
-        </button>
-      </div>
-      <p className="lead">
-        Community contributions support the Lifeline network.
-      </p>
-      <div className="table-scroll">
-        <table>
-          <thead>
-            <tr>
-              <th>Contributor</th>
-              <th>Amount</th>
-              <th>Date</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td colSpan={3}>No verified contributions are available.</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-      <Toast message={notice} />
-    </main>
-  );
-}
 export function LifelineApp({ path }: { path: string }) {
   const demo = useDemo();
   const router = useRouter();
@@ -292,6 +252,9 @@ export function LifelineApp({ path }: { path: string }) {
           path={path}
           user={demo.user}
           requests={demo.requests}
+          people={demo.people}
+          funds={demo.funds}
+          savePeople={demo.savePeople}
           saveUser={demo.saveUser}
           saveRequests={demo.saveRequests}
           leave={demo.leave}
@@ -324,7 +287,7 @@ export function LifelineApp({ path }: { path: string }) {
     );
   else if (path === "/funding")
     content = demo.user ? (
-      <Funding />
+      <Funding user={demo.user} funds={demo.funds} saveFunds={demo.saveFunds} />
     ) : (
       <main className="wrap page">
         <h1>Funding</h1>
