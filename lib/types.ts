@@ -46,3 +46,10 @@ export type DemoUser = {
   status: "active" | "blocked";
   avatar?: string;
 };
+
+export type DemoFund = {
+  id: string;
+  name: string;
+  amount: number;
+  date: string;
+};

@@ -23,11 +23,14 @@ import { Profile } from "./dashboard/profile";
 import { RequestForm } from "./dashboard/request-form";
 import { Charts } from "./dashboard/charts";
 import { UsersPanel } from "./dashboard/users-panel";
-import type { DemoUser, DonationRequest, Status, DemoRole } from "@/lib/types";
+import type { DemoUser, DonationRequest, Status, DemoRole, DemoFund } from "@/lib/types";
 type Props = {
   path: string;
   user: DemoUser;
   requests: DonationRequest[];
+  people: DemoUser[];
+  funds: DemoFund[];
+  savePeople: (people: DemoUser[]) => void;
   saveUser: (u: DemoUser) => void;
   saveRequests: (r: DonationRequest[]) => void;
   leave: () => void;
@@ -38,6 +41,9 @@ export function Dashboard({
   path,
   user,
   requests,
+  people,
+  funds,
+  savePeople,
   saveUser,
   saveRequests,
   leave,
@@ -117,7 +123,7 @@ export function Dashboard({
           }}
         />
       );
-  } else if (path === "/dashboard/all-users") content = <UsersPanel />;
+  } else if (path === "/dashboard/all-users") content = <UsersPanel people={people} savePeople={savePeople} />;
   else if (path === "/dashboard/my-donation-requests" || all)
     content = (
       <>
@@ -195,8 +201,8 @@ export function Dashboard({
           <>
             <div className="stats-grid">
               {[
-                { icon: Heart, label: "Total donors", value: 2 },
-                { icon: Wallet, label: "Total funding", value: 0 },
+                { icon: Heart, label: "Total donors", value: people.filter(p => p.role === "donor").length },
+                { icon: Wallet, label: "Total funding (BDT)", value: funds.reduce((sum, fund) => sum + fund.amount, 0) },
                 {
                   icon: ChartNoAxesCombined,
                   label: "Donation requests",

@@ -2,54 +2,16 @@
 import { useState } from "react";
 import { MoreHorizontal } from "lucide-react";
 import type { DemoUser } from "@/lib/types";
-const demoPeople: DemoUser[] = [
-  {
-    name: "Farhan Ahmed",
-    email: "farhan@example.com",
-    district: "Dhaka",
-    upazila: "Dhamrai",
-    bloodGroup: "A+",
-    role: "donor",
-    status: "active",
-  },
-  {
-    name: "Sadia Rahman",
-    email: "sadia@example.com",
-    district: "Chattogram",
-    upazila: "Patiya",
-    bloodGroup: "O-",
-    role: "volunteer",
-    status: "active",
-  },
-  {
-    name: "Nabila Islam",
-    email: "nabila@example.com",
-    district: "Rajshahi",
-    upazila: "Paba",
-    bloodGroup: "B+",
-    role: "admin",
-    status: "active",
-  },
-  {
-    name: "Rafi Karim",
-    email: "rafi@example.com",
-    district: "Dhaka",
-    upazila: "Dhamrai",
-    bloodGroup: "AB+",
-    role: "donor",
-    status: "blocked",
-  },
-];
-export function UsersPanel() {
-  const [people, setPeople] = useState(demoPeople);
+export function UsersPanel({people, savePeople}: {
+  people: DemoUser[];
+  savePeople: (people: DemoUser[]) => void;
+}) {
   const [filter, setFilter] = useState("");
   const [menu, setMenu] = useState<string | null>(null);
   const [page, setPage] = useState(0);
   const filtered = people.filter((p) => !filter || p.status === filter);
   function change(email: string, patch: Partial<DemoUser>) {
-    setPeople((ps) =>
-      ps.map((p) => (p.email === email ? { ...p, ...patch } : p)),
-    );
+    savePeople(people.map((p) => (p.email === email ? { ...p, ...patch } : p)));
     setMenu(null);
   }
   return (
@@ -83,11 +45,11 @@ export function UsersPanel() {
           <tbody>
             {filtered.slice(page * 5, page * 5 + 5).map((p) => (
               <tr key={p.email}>
-                <td>{p.name}</td>
+                <td><span className="person-cell"><span className="avatar">{p.name.charAt(0)}</span>{p.name}</span></td>
                 <td>{p.email}</td>
                 <td>{p.role}</td>
                 <td>{p.status}</td>
-                <td>
+                <td className="action-cell">
                   <button
                     className="icon-button"
                     aria-label={"Actions for " + p.name}
