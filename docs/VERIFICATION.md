@@ -13,16 +13,16 @@ This is a development preview. PASS means the stated item was checked in the sco
 | BetterAuth, MongoDB adapter, JWT and database-backed roles/status | FAIL | Account service and authorization are not implemented |
 | Admin promotion script | FAIL | Seed script creates sample profiles only |
 | Registration and login | FAIL | Forms render; real account submission is unavailable |
-| ImageBB avatar upload | FAIL | Demo profile supports a browser-local image only |
+| ImageBB avatar upload | FAIL | Image service tested with a mock; registration upload is not connected |
 | Full Bangladesh district/upazila dataset and filtering | PASS | Imported 64 district and 497 upstream upazila records; browser selected Dhaka and Dhamrai |
 | Home, navigation, hero, features and footer X mark | PASS | Browser inspected at 360, 768 and 1440 pixels |
 | Contact form and database storage | FAIL | Browser submitted to local file storage successfully. MongoDB persistence was not tested |
 | Contact phone | FAIL | Optional environment value supported; no phone supplied |
 | Pending request cards and login return | FAIL | Browser tested demo cards and return through demo entry. Real login is unavailable |
 | Search and PDF | PASS | Browser selected A+, Dhaka, Dhamrai, saw fictional matches and downloaded PDF |
-| Private request details and atomic acceptance | FAIL | Demo modal and local status change tested. No atomic server operation |
-| Funding table and pagination | FAIL | Empty table only |
-| Stripe Checkout and verified unique payments | FAIL | Not integrated |
+| Private request details and atomic acceptance | FAIL | Demo modal and local status change tested. Conditional MongoDB workflow exists but is not connected or tested against MongoDB |
+| Funding table and pagination | FAIL | Demo funding table, pagination and local contribution save verified in browser; no real funding API |
+| Stripe Checkout and verified unique payments | FAIL | Stripe service and paid-session conversion tested with fixtures; no connected checkout or live payment |
 | Responsive dashboard and mobile drawer | PASS | Layout inspected at 360, 768 and 1440 pixels; desktop dashboard and local reload tested |
 | Profile read-only/edit and immutable email | PASS | Demo edit, save and reload tested; email stays read-only |
 | Donor recent three, own requests and status filtering/pagination | PASS | Demo table, filter and pagination controls present; browser checked own requests |
@@ -30,7 +30,7 @@ This is a development preview. PASS means the stated item was checked in the sco
 | Edit, delete confirmation and status actions | PASS | Browser edited and deleted a fictional request and marked an inprogress request done |
 | Blocked user cannot create | FAIL | Demo UI blocked creation and retained state on reload. Server enforcement is missing |
 | Admin and volunteer dashboard statistics and charts | PASS | Browser switched demo roles and checked weekly chart and volunteer table |
-| Admin user management | FAIL | Demo menu and filter exist; changes are browser-component state only |
+| Admin user management | FAIL | Demo menu, filter and browser-local persistence checked after reload |
 | Volunteer view/filter/status without edit/delete | FAIL | Demo table omits edit/delete for volunteers, but no server enforcement exists |
 | Gemini guide, topic limits, disclaimer, rate limit and fallback | FAIL | Server integration exists; browser checked missing-key fallback. No live Gemini call; counter is per process |
 | Skeletons, empty/error states, toasts and custom 404 | PASS | Browser checked contact toast, search empty-state implementation and custom 404; other states inspected in source |
@@ -46,7 +46,7 @@ This is a development preview. PASS means the stated item was checked in the sco
 
 ## Local checks
 
-Client and server passed clean installation with `npm ci --legacy-peer-deps`, lint, typecheck and production builds. Four server unit tests passed. The seed dry run passed.
+Client and server passed clean installation with `npm ci --legacy-peer-deps`, lint, typecheck and production builds. Eight server unit tests passed. The seed dry run passed. Stripe session conversion and image upload were checked with local fixtures. No external payment or upload was performed.
 
 ## Requested links and credentials
 
