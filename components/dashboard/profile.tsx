@@ -56,6 +56,7 @@ export function Profile({
           <input value={draft.email} readOnly />
         </label>
         <AvatarPicker
+          key={editing ? "editing" : "saved"}
           value={draft.avatar}
           disabled={!editing}
           onChange={(f) => {
@@ -97,7 +98,21 @@ export function Profile({
             </label>
           </>
         )}
-        {editing && <button className="btn primary full">Save profile</button>}
+        {editing && (
+          <div className="full section-heading">
+            <button className="btn primary">Save profile</button>
+            <button
+              type="button"
+              className="btn secondary"
+              onClick={() => {
+                setDraft(user);
+                setEditing(false);
+              }}
+            >
+              Cancel
+            </button>
+          </div>
+        )}
       </form>
     </>
   );
