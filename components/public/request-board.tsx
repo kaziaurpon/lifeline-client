@@ -23,19 +23,23 @@ export function RequestCards({
   const [items, setItems] = useState<PublicRequest[]>([]);
   const [state, setState] = useState<"loading" | "ready" | "error">("loading");
   const [demo, setDemo] = useState(false);
+  const [attempt, setAttempt] = useState(0);
   useEffect(() => {
+    let active = true;
     fetch("/api/requests")
       .then((r) => {
         if (!r.ok) throw Error();
         return r.json();
       })
       .then((d) => {
+        if (!active) return;
         setItems(d.items);
         setDemo(d.demo);
         setState("ready");
       })
-      .catch(() => setState("error"));
-  }, []);
+      .catch(() => { if (active) setState("error"); });
+    return () => { active = false; };
+  }, [attempt]);
   const visibleItems = demo
     ? demoRequests.filter((r) => r.status === "pending")
     : items;
@@ -50,13 +54,19 @@ export function RequestCards({
       </p>
       {demo && <div className="notice">Showing fictional demo requests.</div>}
       {state === "loading" ? (
-        <div className="cards-grid">
+        <div className="cards-grid" role="status" aria-label="Loading donation requests">
           {[1, 2, 3].map((n) => (
             <div className="skeleton" key={n} />
           ))}
         </div>
       ) : state === "error" ? (
-        <Empty title="Requests unavailable">Please try again later.</Empty>
+        <Empty title="Requests unavailable">
+          <p>Please try again.</p>
+          <button className="btn secondary" onClick={() => {
+            setState("loading");
+            setAttempt(value => value + 1);
+          }}>Retry</button>
+        </Empty>
       ) : visibleItems.length === 0 ? (
         <Empty title="No pending requests">Check back for new requests.</Empty>
       ) : (
