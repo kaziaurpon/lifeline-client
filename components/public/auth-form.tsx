@@ -6,10 +6,8 @@ import { BloodSelect, LocationSelect, Toast } from "../ui";
 import { AvatarPicker } from "../avatar-picker";
 export function AuthForm({
   register,
-  onDemo,
 }: {
   register: boolean;
-  onDemo: () => void;
 }) {
   const [district, setDistrict] = useState("");
   const [upazila, setUpazila] = useState("");
@@ -18,7 +16,7 @@ export function AuthForm({
   function submit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     setMessage(
-      "Account service is not connected in this build. Use the demo workspace to explore.",
+      "Account service is not connected in this build.",
     );
   }
   return (
@@ -92,12 +90,6 @@ export function AuthForm({
           {register ? "Login" : "Register"}
         </Link>
       </p>
-      <div className="notice">
-        Account integration is currently unavailable.{" "}
-        <button className="inline-button" onClick={onDemo}>
-          Explore the demo workspace
-        </button>
-      </div>
       <Toast message={message} />
     </div>
   );

@@ -35,21 +35,3 @@ export type DonationRequest = {
   donorName?: string;
   donorEmail?: string;
 };
-export type DemoRole = "donor" | "volunteer" | "admin";
-export type DemoUser = {
-  name: string;
-  email: string;
-  district: string;
-  upazila: string;
-  bloodGroup: string;
-  role: DemoRole;
-  status: "active" | "blocked";
-  avatar?: string;
-};
-
-export type DemoFund = {
-  id: string;
-  name: string;
-  amount: number;
-  date: string;
-};
