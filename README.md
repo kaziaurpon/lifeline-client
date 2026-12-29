@@ -6,7 +6,7 @@ An editorial blood donation network interface for Bangladesh. The public site in
 
 This is a development preview. Real accounts, server-side role management and Stripe payments are not connected. Demo changes live only in browser storage. Do not use the demo workspace for real patient information.
 
-Live URL and repository URL have not been created.
+[Live website](https://lifeline-client.vercel.app) · [GitHub repository](https://github.com/kaziaurpon/lifeline-client)
 
 ## Packages
 
