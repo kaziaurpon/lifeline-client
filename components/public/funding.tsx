@@ -35,7 +35,7 @@ export function Funding() {
     const params = new URLSearchParams(window.location.search);
     const preview = params.get("preview");
     if (preview === "returned" || preview === "canceled") {
-      setNotice(preview === "returned" ? "Returned from Stripe preview. No funding record was saved." : "Stripe preview canceled.");
+      queueMicrotask(() => setNotice(preview === "returned" ? "Returned from Stripe preview. No funding record was saved." : "Stripe preview canceled."));
       window.history.replaceState(null, "", "/funding");
     }
     const sessionId = params.get("session_id");
