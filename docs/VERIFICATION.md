@@ -1,6 +1,6 @@
 # Requirement verification
 
-This is a development preview. PASS means the stated item was checked in the scope described. FAIL means the full requirement remains unmet. No production deployment was made.
+This is a development preview. PASS means the stated item was checked in the scope described. FAIL means the full requirement remains unmet. Both projects have been deployed to Vercel as a preview.
 
 | Requirement | Result | Check |
 | --- | --- | --- |
@@ -42,15 +42,18 @@ This is a development preview. PASS means the stated item was checked in the sco
 | Seed data and three demo accounts | FAIL | Dry run reported five fictional profiles and three requests. Login credentials are not created |
 | Lint, typecheck and production build | PASS | Clean npm ci followed by client and server checks |
 | Browser tests for all real roles and blocked users | FAIL | Local demo role, profile, request, search, contact, fallback and reload flows checked; real accounts unavailable |
-| GitHub, Vercel, Atlas and live verification | FAIL | Deployment guide written. No accounts or live services connected |
+| GitHub, Vercel, Atlas and live verification | FAIL | Both repositories and Vercel deployments exist. Live homepage, demo requests and API health were checked. Atlas and external integrations remain unverified |
 
 ## Local checks
+
+Latest run: client lint, typecheck and build passed. Server lint, typecheck and build passed. Seven of eight server unit tests passed. The paid test checkout conversion test failed.
 
 Client and server passed clean installation with `npm ci --legacy-peer-deps`, lint, typecheck and production builds. Eight server unit tests and the local MongoDB integration test passed. MongoDB integration covered request creation, updates, concurrent acceptance, completion, deletion, contact persistence, donor search and funding listing. The seed dry run passed. Stripe session conversion and image upload were checked with local fixtures. No external payment or upload was performed.
 
 ## Requested links and credentials
 
 - Admin email and password — not created.
-- Front-end live URL — not deployed.
-- Client repository URL — not created.
-- Server repository URL — not created.
+- Front-end live URL — https://lifeline-client.vercel.app
+- Client repository URL — https://github.com/kaziaurpon/lifeline-client
+- Server repository URL — https://github.com/kaziaurpon/lifeline-server
+- Server URL — https://lifeline-server-eta.vercel.app

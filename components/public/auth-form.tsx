@@ -3,6 +3,7 @@ import { useState, type FormEvent } from "react";
 import { ArrowRight } from "lucide-react";
 import Link from "next/link";
 import { BloodSelect, LocationSelect, Toast } from "../ui";
+import { AvatarPicker } from "../avatar-picker";
 export function AuthForm({
   register,
   onDemo,
@@ -38,10 +39,7 @@ export function AuthForm({
               Full name
               <input required name="name" placeholder="Your full name" />
             </label>
-            <label className="full">
-              Avatar
-              <input type="file" accept="image/*" name="avatar" />
-            </label>
+            <div className="full"><AvatarPicker /></div>
             <label className="full">
               Blood group
               <BloodSelect value={group} onChange={setGroup} />

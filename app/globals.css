@@ -1160,3 +1160,34 @@ tr:last-child td {
 .person-cell { display: inline-flex; align-items: center; gap: 9px; white-space: nowrap; }
 .action-cell { position: relative; }
 .action-cell .menu-list { top: 50px; right: 10px; }
+.avatar-picker {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.avatar-picker-preview {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  min-width: 0;
+}
+
+.avatar-picker-preview img,
+.avatar-picker-placeholder {
+  width: 64px;
+  height: 64px;
+  flex: 0 0 64px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.avatar-picker-placeholder {
+  display: grid;
+  place-items: center;
+  color: var(--ink, #182f3d);
+  background: #e6e1d9;
+}
+
+.avatar-picker-preview input {
+  min-width: 0;
+}

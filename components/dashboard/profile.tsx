@@ -2,6 +2,7 @@
 import { useState } from "react";
 import { BloodSelect, LocationSelect } from "../ui";
 import type { DemoUser } from "@/lib/types";
+import { AvatarPicker } from "../avatar-picker";
 export function Profile({
   user,
   saveUser,
@@ -54,23 +55,16 @@ export function Profile({
           Email
           <input value={draft.email} readOnly />
         </label>
-        <label>
-          Avatar
-          <input
-            type="file"
-            accept="image/*"
-            disabled={!editing}
-            onChange={(e) => {
-              const f = e.target.files?.[0];
-              if (f) {
+        <AvatarPicker
+          value={draft.avatar}
+          disabled={!editing}
+          onChange={(f) => {
                 const reader = new FileReader();
                 reader.onload = () =>
                   setDraft((d) => ({ ...d, avatar: String(reader.result) }));
                 reader.readAsDataURL(f);
-              }
-            }}
-          />
-        </label>
+          }}
+        />
         <label>
           Blood group
           {editing ? (
