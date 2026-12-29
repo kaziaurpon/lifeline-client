@@ -1,7 +1,7 @@
 "use client";
 import { useState, type FormEvent } from "react";
 import { Download, MapPin, Search } from "lucide-react";
-import { BloodSelect, LocationSelect, Empty } from "../ui";
+import { BloodSelect, LocationSelect, Empty, Toast } from "../ui";
 type Donor = {
   name: string;
   bloodGroup: string;
@@ -103,7 +103,7 @@ export function DonorSearch() {
           </button>
         </div>
       </form>
-      {error && <p role="alert">{error}</p>}
+      <Toast message={error} tone="error" />
       {results && demo && (
         <div className="notice">Showing fictional demo donors.</div>
       )}

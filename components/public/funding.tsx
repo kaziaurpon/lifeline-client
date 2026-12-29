@@ -100,6 +100,6 @@ export function Funding() {
         {listError && <button type="button" className="btn full" disabled={busy || !amount || Number(amount) < 1 || Number(amount) > 10000} onClick={() => void startCheckout(true)}>Preview without saving</button>}
       </form>
     </Dialog>}
-    <Toast message={notice}/>
+    <Toast message={notice} tone={notice.startsWith("Could not") || notice.includes("unavailable") ? "error" : notice.includes("contribution recorded") ? "success" : "info"}/>
   </main>;
 }

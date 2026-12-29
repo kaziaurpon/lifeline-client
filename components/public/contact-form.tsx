@@ -11,6 +11,7 @@ export function ContactForm() {
   async function submit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const form = e.currentTarget;
+    setMsg("");
     setBusy(true);
     try {
       const data = Object.fromEntries(new FormData(form));
@@ -58,7 +59,7 @@ export function ContactForm() {
           {busy ? "Sending…" : "Send message"} <Send size={16} />
         </button>
       </div>
-      <Toast message={msg} />
+      <Toast message={msg} tone={msg.startsWith("Could not") ? "error" : "success"} />
     </form>
   );
 }

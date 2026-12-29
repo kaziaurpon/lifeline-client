@@ -747,15 +747,55 @@ textarea {
 }
 .toast {
   position: fixed;
-  bottom: 20px;
-  left: 20px;
-  z-index: 20;
+  top: max(16px, env(safe-area-inset-top));
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 10000;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  width: min(480px, calc(100vw - 24px));
+  padding: 16px 18px;
+  border: 1px solid currentColor;
+  border-radius: 14px;
+  box-shadow: 0 12px 32px rgba(23, 45, 58, 0.24);
+  font-size: 15px;
+  line-height: 1.4;
+}
+.toast-success {
+  background: #075e57;
+  color: #fff;
+}
+.toast-error {
+  background: var(--red-dark);
+  color: #fff;
+}
+.toast-info {
   background: var(--ink);
-  color: white;
-  padding: 12px 18px;
-  border-radius: 8px;
-  box-shadow: var(--shadow);
-  font-size: 14px;
+  color: #fff;
+}
+.toast-icon {
+  flex: none;
+}
+.toast strong, .toast span {
+  display: block;
+}
+.toast strong {
+  font-size: 17px;
+  font-weight: 800;
+  margin-bottom: 2px;
+}
+.toast-close {
+  margin-left: auto;
+  padding: 4px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: inherit;
+  flex: none;
+}
+.toast-close:hover {
+  background: rgba(255, 255, 255, 0.18);
 }
 .dashboard {
   min-height: 100vh;

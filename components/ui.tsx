@@ -1,5 +1,7 @@
 "use client";
-import { useEffect, useState } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
+import { createPortal } from "react-dom";
+import { CheckCircle2, AlertCircle, Info, X } from "lucide-react";
 import geo from "@/data/bangladesh.json";
 import { groups } from "@/lib/types";
 export function BloodSelect({
@@ -76,19 +78,28 @@ export function LocationSelect({
     </>
   );
 }
-export function Toast({ message }: { message: string }) {
-  return message ? <ToastMessage key={message} message={message} /> : null;
+type ToastTone = "success" | "error" | "info";
+const subscribeToMount = () => () => {};
+export function Toast({ message, tone }: { message: string; tone?: ToastTone }) {
+  return message ? <ToastMessage key={message} message={message} tone={tone} /> : null;
 }
-function ToastMessage({ message }: { message: string }) {
+function ToastMessage({ message, tone }: { message: string; tone?: ToastTone }) {
   const [show, setShow] = useState(true);
+  const mounted = useSyncExternalStore(subscribeToMount, () => true, () => false);
+  const kind = tone ?? (/could not|failed|error|unavailable|invalid|unable|try again/i.test(message)
+    ? "error" : /saved|updated|deleted|confirmed|received|recorded|success/i.test(message)
+      ? "success" : "info");
+  const Icon = kind === "error" ? AlertCircle : kind === "success" ? CheckCircle2 : Info;
   useEffect(() => {
-    const id = setTimeout(() => setShow(false), 4000);
+    const id = setTimeout(() => setShow(false), kind === "error" ? 8000 : 5000);
     return () => clearTimeout(id);
-  }, []);
-  return show ? (
-    <div role="status" className="toast">
-      {message}
-    </div>
+  }, [kind]);
+  return mounted && show ? createPortal(
+    <div role={kind === "error" ? "alert" : "status"} className={`toast toast-${kind}`}>
+      <Icon size={24} aria-hidden="true" className="toast-icon" />
+      <div><strong>{kind === "error" ? "Something went wrong" : kind === "success" ? "Success" : "Notice"}</strong><span>{message}</span></div>
+      <button type="button" className="toast-close" onClick={() => setShow(false)} aria-label="Dismiss notification"><X size={18} /></button>
+    </div>, document.body
   ) : null;
 }
 export function formatDate(date: string) {
