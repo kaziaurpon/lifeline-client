@@ -40,21 +40,40 @@ export function DonorSearch() {
   async function pdf() {
     const { jsPDF } = await import("jspdf");
     const doc = new jsPDF();
-    doc.setFontSize(18);
-    doc.text("Lifeline donor search", 14, 20);
-    doc.setFontSize(11);
-    let y = 32;
+    const margin = 14;
+    const width = doc.internal.pageSize.getWidth() - margin * 2;
+    const bottom = doc.internal.pageSize.getHeight() - 20;
+    let y = 0;
+    function pageHeading() {
+      doc.setFontSize(18);
+      doc.text("Lifeline donor search", margin, 20);
+      doc.setFontSize(10);
+      doc.text(demo ? "Fictional demo donors" : "Search results", margin, 27);
+      doc.line(margin, 31, margin + width, 31);
+      doc.setFontSize(11);
+      y = 39;
+    }
+    pageHeading();
     for (const d of results || []) {
-      if (y > 275) {
-        doc.addPage();
-        y = 20;
-      }
-      doc.text(
-        d.name + " | " + d.bloodGroup + " | " + d.upazila + ", " + d.district,
-        14,
-        y,
+      const lines: string[] = doc.splitTextToSize(
+        `${d.name} | ${d.bloodGroup} | ${d.upazila}, ${d.district}`,
+        width,
       );
-      y += 9;
+      for (const line of lines) {
+        if (y > bottom) {
+          doc.addPage();
+          pageHeading();
+        }
+        doc.text(line, margin, y);
+        y += 5;
+      }
+      y += 4;
+    }
+    const pages = doc.getNumberOfPages();
+    for (let page = 1; page <= pages; page++) {
+      doc.setPage(page);
+      doc.setFontSize(9);
+      doc.text(`Page ${page} of ${pages}`, margin, bottom + 10);
     }
     doc.save("lifeline-donors.pdf");
   }
