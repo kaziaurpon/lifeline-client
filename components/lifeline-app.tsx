@@ -276,7 +276,7 @@ export function LifelineApp({ path }: { path: string }) {
   let content: React.ReactNode;
   if (path === "/") content = <Home />;
   else if (path === "/donation-requests")
-    content = <RequestCards demoRequests={demo.requests} />;
+    content = <RequestCards />;
   else if (path === "/search") content = <DonorSearch />;
   else if (path === "/eligibility") content = <Eligibility />;
   else if (path === "/login" || path === "/register")

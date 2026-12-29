@@ -12,7 +12,6 @@ export function DonorSearch() {
   const [group, setGroup] = useState("");
   const [district, setDistrict] = useState("");
   const [upazila, setUpazila] = useState("");
-  const [demo, setDemo] = useState(false);
   const [results, setResults] = useState<Donor[] | null>(null);
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
@@ -29,7 +28,6 @@ export function DonorSearch() {
       if (!r.ok) throw Error();
       const data = await r.json();
       setResults(data.items);
-      setDemo(data.demo);
     } catch {
       setError("Search is unavailable. Please try again.");
       setResults(null);
@@ -48,7 +46,7 @@ export function DonorSearch() {
       doc.setFontSize(18);
       doc.text("Lifeline donor search", margin, 20);
       doc.setFontSize(10);
-      doc.text(demo ? "Fictional demo donors" : "Search results", margin, 27);
+      doc.text("Search results", margin, 27);
       doc.line(margin, 31, margin + width, 31);
       doc.setFontSize(11);
       y = 39;
@@ -104,9 +102,6 @@ export function DonorSearch() {
         </div>
       </form>
       <Toast message={error} tone="error" />
-      {results && demo && (
-        <div className="notice">Showing fictional demo donors.</div>
-      )}
       {results && (
         <section className="results">
           <div className="section-heading">

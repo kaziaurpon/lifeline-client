@@ -15,14 +15,9 @@ type PublicRequest = Pick<
   | "date"
   | "time"
 >;
-export function RequestCards({
-  demoRequests,
-}: {
-  demoRequests: DonationRequest[];
-}) {
+export function RequestCards() {
   const [items, setItems] = useState<PublicRequest[]>([]);
   const [state, setState] = useState<"loading" | "ready" | "error">("loading");
-  const [demo, setDemo] = useState(false);
   const [attempt, setAttempt] = useState(0);
   useEffect(() => {
     let active = true;
@@ -34,15 +29,12 @@ export function RequestCards({
       .then((d) => {
         if (!active) return;
         setItems(d.items);
-        setDemo(d.demo);
         setState("ready");
       })
       .catch(() => { if (active) setState("error"); });
     return () => { active = false; };
   }, [attempt]);
-  const visibleItems = demo
-    ? demoRequests.filter((r) => r.status === "pending")
-    : items;
+  const visibleItems = items;
   return (
     <main className="wrap page">
       <div className="eyebrow">
@@ -52,7 +44,6 @@ export function RequestCards({
       <p className="lead">
         Explore pending requests from the Lifeline community.
       </p>
-      {demo && <div className="notice">Showing fictional demo requests.</div>}
       {state === "loading" ? (
         <div className="cards-grid" role="status" aria-label="Loading donation requests">
           {[1, 2, 3].map((n) => (
