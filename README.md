@@ -1,10 +1,10 @@
 # Lifeline Client
 
-An editorial blood donation network interface for Bangladesh. The public site includes a request board, donor search with PDF export, contact form and donor guide. A clearly labeled browser-local demo provides dashboard, profile, request and role previews.
+An editorial blood donation network interface for Bangladesh. The public site includes a request board, donor search with PDF export, contact form and donor guide.
 
 ## Status
 
-This is a development preview. Real accounts, server-side role management and Stripe payments are not connected. Demo changes live only in browser storage. Do not use the demo workspace for real patient information.
+The browser-local demo workspace has been removed. The current client does not connect dashboard, request details or funding pages to a real account-backed workspace. The login and registration form currently displays an unavailable message. These flows need completion before submission.
 
 [Live website](https://lifeline-client.vercel.app) · [GitHub repository](https://github.com/kaziaurpon/lifeline-client)
 
@@ -35,4 +35,4 @@ Bangladesh district and upazila data comes from [nuhil/bangladesh-geocode](https
 
 ## Verification
 
-See [the verification report](docs/VERIFICATION.md) for tested flows and outstanding integrations. The demo workspace does not create real accounts.
+See [the verification report](docs/VERIFICATION.md) for tested flows and outstanding integrations. The report may contain historical demo checks and does not establish that current account flows work.
