@@ -287,7 +287,7 @@ export function LifelineApp({ path }: { path: string }) {
     );
   else if (path === "/funding")
     content = demo.user ? (
-      <Funding user={demo.user} funds={demo.funds} saveFunds={demo.saveFunds} />
+      <Funding />
     ) : (
       <main className="wrap page">
         <h1>Funding</h1>

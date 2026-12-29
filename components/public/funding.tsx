@@ -1,31 +1,76 @@
 "use client";
-import { useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import { Wallet } from "lucide-react";
 import { Dialog } from "../dashboard/dialog";
 import { formatDate, Toast } from "../ui";
-import type { DemoFund, DemoUser } from "@/lib/types";
 
-export function Funding({user, funds, saveFunds}: {
-  user: DemoUser;
-  funds: DemoFund[];
-  saveFunds: (funds: DemoFund[]) => void;
-}) {
+export function Funding() {
   const [page, setPage] = useState(0);
   const [open, setOpen] = useState(false);
   const [amount, setAmount] = useState("");
   const [notice, setNotice] = useState("");
-  const sorted = [...funds].sort((a,b) => b.date.localeCompare(a.date));
+  const [busy, setBusy] = useState(false);
+  const [records, setRecords] = useState<{ name: string; amount: number; date: string }[]>([]);
+  const [total, setTotal] = useState(0);
+  const [revision, setRevision] = useState(0);
+  const [listError, setListError] = useState(false);
+  const completionStarted = useRef(false);
+  useEffect(() => {
+    let active = true;
+    fetch(`/api/funding?page=${page + 1}`, { cache: "no-store" })
+      .then(response => {
+        if (!response.ok) throw new Error("Funding unavailable");
+        return response.json();
+      })
+      .then(data => {
+        if (!active) return;
+        setRecords(data.items);
+        setTotal(data.total);
+        setListError(false);
+      })
+      .catch(() => { if (active) setListError(true); });
+    return () => { active = false; };
+  }, [page, revision]);
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const preview = params.get("preview");
+    if (preview === "returned" || preview === "canceled") {
+      setNotice(preview === "returned" ? "Returned from Stripe preview. No funding record was saved." : "Stripe preview canceled.");
+      window.history.replaceState(null, "", "/funding");
+    }
+    const sessionId = params.get("session_id");
+    if (!sessionId || completionStarted.current) return;
+    completionStarted.current = true;
+    fetch("/api/funding/complete", {
+      method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ sessionId }),
+    }).then(response => {
+      if (!response.ok) throw new Error("Recording failed");
+      setNotice("Stripe sandbox contribution recorded.");
+      setRevision(value => value + 1);
+      window.history.replaceState(null, "", "/funding");
+    }).catch(() => setNotice("Could not record the sandbox contribution. Check the server and database, then refresh to retry."));
+  }, []);
+  async function startCheckout(preview: boolean) {
+    const value = Number(amount);
+    if (!Number.isFinite(value) || value < 1 || value > 10000) return;
+    setBusy(true);
+    try {
+      const response = await fetch(preview ? "/api/funding/preview" : "/api/funding/checkout", {
+        method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ amountMinor: Math.round(value * 100) }),
+      });
+      const data = await response.json();
+      if (!response.ok || !data.url) throw new Error("Checkout unavailable");
+      window.location.assign(data.url);
+    } catch {
+      setNotice(preview ? "Stripe sandbox preview is unavailable." : "Checkout is unavailable. The server needs a working database connection to save contributions.");
+      setBusy(false);
+    }
+  }
   function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    const value = Number(amount);
-    if (!Number.isFinite(value) || value < 1 || value > 100000) return;
-    const now = new Date();
-    const date = [now.getFullYear(), String(now.getMonth()+1).padStart(2,"0"), String(now.getDate()).padStart(2,"0")].join("-");
-    saveFunds([{id: "F-"+now.getTime(), name:user.name, amount:value, date}, ...funds]);
-    setOpen(false);
-    setAmount("");
-    setPage(0);
-    setNotice("Demo contribution saved locally.");
+    void startCheckout(false);
   }
   return <main className="wrap page">
     <div className="section-heading">
@@ -33,24 +78,26 @@ export function Funding({user, funds, saveFunds}: {
       <button className="btn primary" onClick={() => setOpen(true)}><Wallet size={17}/> Give Fund</button>
     </div>
     <p className="lead">Community contributions support the Lifeline network.</p>
-    <div className="notice">Demo funding records · No payment is collected.</div>
+    <div className="notice">Stripe sandbox · Contributions use a demo contributor.</div>
+    {listError && <p>Funding records are unavailable. Check the server and database configuration.</p>}
     <div className="table-scroll"><table>
       <thead><tr><th>Contributor</th><th>Amount</th><th>Date</th></tr></thead>
-      <tbody>{sorted.slice(page*5,page*5+5).map(f=><tr key={f.id}>
-        <td>{f.name}</td><td>BDT {f.amount.toLocaleString("en")}</td><td>{formatDate(f.date)}</td>
+      <tbody>{records.map((f, index)=><tr key={`${f.date}-${index}`}>
+        <td>{f.name}</td><td>BDT {f.amount.toLocaleString("en")}</td><td>{f.date ? formatDate(f.date.slice(0, 10)) : "—"}</td>
       </tr>)}</tbody>
     </table></div>
     <div className="pagination">
       <button disabled={page===0} onClick={()=>setPage(page-1)}>Previous</button>
-      <span>Page {page+1} of {Math.max(1,Math.ceil(sorted.length/5))}</span>
-      <button disabled={(page+1)*5>=sorted.length} onClick={()=>setPage(page+1)}>Next</button>
+      <span>Page {page+1} of {Math.max(1,Math.ceil(total/5))}</span>
+      <button disabled={(page+1)*5>=total} onClick={()=>setPage(page+1)}>Next</button>
     </div>
-    {open && <Dialog title="Demo contribution" close={()=>setOpen(false)}>
-      <p>This records a local example. Stripe Checkout is not connected and no money will move.</p>
+    {open && <Dialog title="Stripe sandbox contribution" close={()=>setOpen(false)}>
+      <p>Continue to Stripe Checkout to try a test payment. The full flow saves the contribution after returning.</p>
       <form className="form-grid" onSubmit={submit}>
-        <label className="full">Contributor<input value={user.name} readOnly/></label>
-        <label className="full">Amount in BDT<input type="number" min="1" max="100000" step="0.01" required value={amount} onChange={e=>setAmount(e.target.value)}/></label>
-        <button className="btn primary full">Save demo contribution</button>
+        <label className="full">Contributor<input value="Lifeline demo contributor" readOnly/></label>
+        <label className="full">Amount in BDT<input type="number" min="1" max="10000" step="0.01" required value={amount} onChange={e=>setAmount(e.target.value)}/></label>
+        <button className="btn primary full" disabled={busy || listError}>{busy ? "Opening checkout…" : "Continue to Stripe"}</button>
+        {listError && <button type="button" className="btn full" disabled={busy || !amount || Number(amount) < 1 || Number(amount) > 10000} onClick={() => void startCheckout(true)}>Preview without saving</button>}
       </form>
     </Dialog>}
     <Toast message={notice}/>
