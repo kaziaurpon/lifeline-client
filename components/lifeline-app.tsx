@@ -4,6 +4,7 @@ import Link from "next/link";
 import { ArrowRight, Menu, X } from "lucide-react";
 import { authClient } from "@/lib/auth-client";
 import { Profile } from "./dashboard/profile";
+import { RequestForm } from "./dashboard/request-form";
 import { Brand } from "./brand";
 import { Home } from "./home";
 import { AuthForm } from "./public/auth-form";
@@ -72,6 +73,13 @@ function Footer() {
     </footer>
   );
 }
+function DashboardLinks() {
+  return <nav className="wrap tabs" aria-label="Dashboard pages">
+    <Link href="/dashboard/profile">Profile</Link>
+    <Link href="/dashboard/create-donation-request">Create Donation Request</Link>
+    <Link href="/dashboard/my-donation-requests">My Donation Requests</Link>
+  </nav>;
+}
 export function LifelineApp({ path }: { path: string }) {
   let content: React.ReactNode;
   if (path === "/") content = <Home />;
@@ -81,7 +89,22 @@ export function LifelineApp({ path }: { path: string }) {
   else if (path === "/login" || path === "/register") content = (
     <main className="wrap"><AuthForm register={path === "/register"} /></main>
   );
-  else if (path === "/dashboard" || path === "/dashboard/profile") content = <Profile />;
+  else if (path === "/dashboard" || path === "/dashboard/profile") content = <><DashboardLinks /><Profile /></>;
+  else if (path === "/dashboard/create-donation-request") content = <>
+    <DashboardLinks />
+    <main className="wrap page narrow">
+      <h1>Create Donation Request</h1>
+      <p>Request submission is not connected yet.</p>
+      <RequestForm onSubmit={() => {}} />
+    </main>
+  </>;
+  else if (path === "/dashboard/my-donation-requests") content = <>
+    <DashboardLinks />
+    <main className="wrap page narrow">
+      <h1>My Donation Requests</h1>
+      <p>Request data is not connected to this page yet.</p>
+    </main>
+  </>;
   else if (path === "/funding" || path.startsWith("/dashboard") || path.startsWith("/requests/")) content = (
     <main className="wrap page narrow">
       <h1>Workspace unavailable</h1>
