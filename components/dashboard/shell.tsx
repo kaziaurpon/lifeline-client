@@ -1,8 +1,8 @@
 "use client";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { Menu, LayoutDashboard, UserRound, Heart, Plus, Wallet, Users } from "lucide-react";
+import { Menu, LayoutDashboard, UserRound, Heart, Plus, Wallet, Users, ChevronDown, LogOut } from "lucide-react";
 import { authClient } from "@/lib/auth-client";
 import { Brand } from "../brand";
 import { ProfileForm } from "./profile";
@@ -11,6 +11,45 @@ import { AllUsers } from "./users";
 import { Overview } from "./overview";
 import { DonorOverview } from "./donor-overview";
 import { Funding } from "../public/funding";
+
+type DashboardUser = typeof authClient.$Infer.Session.user;
+
+function AccountMenu({ user }: { user: DashboardUser }) {
+  const [imageFailed, setImageFailed] = useState(false);
+  const menuRef = useRef<HTMLDetailsElement>(null);
+  useEffect(() => {
+    const closeOutside = (event: PointerEvent) => {
+      if (!menuRef.current?.contains(event.target as Node)) menuRef.current?.removeAttribute("open");
+    };
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key === "Escape") menuRef.current?.removeAttribute("open");
+    };
+    document.addEventListener("pointerdown", closeOutside);
+    document.addEventListener("keydown", closeOnEscape);
+    return () => {
+      document.removeEventListener("pointerdown", closeOutside);
+      document.removeEventListener("keydown", closeOnEscape);
+    };
+  }, []);
+  const initials = user.name.trim().split(/\s+/).slice(0, 2).map(part => part[0]).join("").toUpperCase();
+  return <details ref={menuRef} className="dashboard-account">
+    <summary aria-label="Open account menu">
+      <span className="dashboard-avatar">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        {user.image && !imageFailed ? <img src={user.image} alt="" onError={() => setImageFailed(true)} /> : initials || <UserRound size={20} />}
+      </span>
+      <span className="dashboard-account-name"><strong>{user.name}</strong><small>{user.role} account</small></span>
+      <ChevronDown size={16} />
+    </summary>
+    <div className="dashboard-account-menu" onClick={e => {
+      const target = e.target as HTMLElement;
+      if (target.closest("a")) e.currentTarget.parentElement?.removeAttribute("open");
+    }}>
+      <Link href="/dashboard/profile"><UserRound size={16} /> My profile</Link>
+      <button onClick={async () => { await authClient.signOut(); window.location.assign("/"); }}><LogOut size={16} /> Logout</button>
+    </div>
+  </details>;
+}
 
 export function Dashboard({ path }: { path: string }) {
   const router = useRouter();
@@ -60,8 +99,15 @@ export function Dashboard({ path }: { path: string }) {
         </nav>
       </aside>
       <main className="dash-main">
-        <button className="mobile-dash icon-button" aria-label="Toggle menu" onClick={() => setOpen(!open)}><Menu size={22} /></button>
-        {content}
+        <header className="dashboard-topbar">
+          <div className="dashboard-breadcrumb">
+            <button className="mobile-dash icon-button" aria-label="Toggle menu" onClick={() => setOpen(!open)}><Menu size={22} /></button>
+            <span>Workspace</span><span aria-hidden="true">/</span>
+            <strong>{path === "/dashboard" ? "Overview" : links.find(([href]) => href === path)?.[1] || "Request"}</strong>
+          </div>
+          <AccountMenu key={user.id} user={user} />
+        </header>
+        <div className="dashboard-content">{content}</div>
       </main>
     </div>
   );

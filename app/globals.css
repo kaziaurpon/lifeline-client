@@ -1487,3 +1487,27 @@ tr:last-child td {
 .staff-note svg { flex: none; color: var(--red-dark); }
 .staff-status-select { width: auto; min-width: 112px; padding: 6px 9px; border: 1px solid var(--line); border-radius: 7px; background: var(--white); color: var(--muted); font-size: 12px; }
 .staff-status-select:disabled { opacity: .75; }
+
+/* Shared dashboard account header */
+.dashboard .dash-main { padding: 0; }
+.dashboard-topbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px clamp(22px, 3.2vw, 52px); min-height: 70px; background: var(--white); border-bottom: 1px solid var(--line); }
+.dashboard-breadcrumb { display: flex; align-items: center; gap: 12px; color: var(--muted); font-size: 14px; }
+.dashboard-breadcrumb strong { color: var(--ink); font-weight: 650; }
+.dashboard-content { padding: clamp(22px, 3.2vw, 52px); min-width: 0; }
+.dashboard-account { position: relative; z-index: 4; }
+.dashboard-account summary { display: flex; align-items: center; gap: 10px; cursor: pointer; list-style: none; border-radius: 12px; }
+.dashboard-account summary::-webkit-details-marker { display: none; }
+.dashboard-avatar { display: grid; place-items: center; width: 40px; height: 40px; flex: none; border-radius: 50%; background: #f3dfdc; color: var(--red-dark); font-weight: 750; overflow: hidden; }
+.dashboard-avatar img { width: 100%; height: 100%; object-fit: cover; }
+.dashboard-account-name strong, .dashboard-account-name small { display: block; }
+.dashboard-account-name strong { font-size: 14px; }
+.dashboard-account-name small { font-size: 11px; color: var(--muted); text-transform: capitalize; }
+.dashboard-account-menu { position: absolute; right: 0; top: calc(100% + 10px); min-width: 170px; padding: 6px; background: var(--white); border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 8px 24px #172d3820; }
+.dashboard-account-menu a, .dashboard-account-menu button { display: flex; width: 100%; align-items: center; gap: 9px; padding: 10px; border: 0; border-radius: 7px; background: transparent; color: var(--ink); font: inherit; font-size: 14px; text-align: left; cursor: pointer; }
+.dashboard-account-menu a:hover, .dashboard-account-menu button:hover { background: #f6e3e3; color: var(--red-dark); }
+@media (max-width: 600px) {
+  .dashboard-topbar { padding: 10px 16px; }
+  .dashboard-account-name small { display: none; }
+  .dashboard-account-name strong { max-width: 110px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .dashboard-breadcrumb { gap: 7px; }
+}
