@@ -749,6 +749,9 @@ p {
   font-size: 14px;
   color: var(--ink);
 }
+.date-time-picker {
+  cursor: pointer;
+}
 input,
 select,
 textarea {

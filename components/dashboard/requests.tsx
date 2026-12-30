@@ -1,5 +1,5 @@
 "use client";
-import { useCallback, useEffect, useState, type FormEvent } from "react";
+import { useCallback, useEffect, useRef, useState, type FormEvent, type MouseEvent } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { authClient } from "@/lib/auth-client";
@@ -45,10 +45,25 @@ function EditRequest({ user, id }: { user: User; id: string }) {
 }
 function Fields({ user, initial, id }: { user: User; initial: typeof blank; id?: string }) {
   const router = useRouter();
+  const dateInput = useRef<HTMLInputElement>(null);
+  const timeInput = useRef<HTMLInputElement>(null);
   const [f, setF] = useState(initial);
   const [message, setMessage] = useState("");
   const [busy, setBusy] = useState(false);
   const set = (key: keyof typeof blank) => (value: string) => setF((old) => ({ ...old, [key]: value }));
+  const openPicker = (input: HTMLInputElement | null, event: MouseEvent<HTMLLabelElement>) => {
+    if (!input) return;
+    if (typeof input.showPicker === "function") {
+      event.preventDefault();
+      try {
+        input.showPicker();
+      } catch {
+        input.focus();
+      }
+      return;
+    }
+    input.focus();
+  };
   const input = (key: keyof typeof blank, label: string, type = "text") => (
     <label className="full">{label}
       <input required type={type} min={type === "date" ? new Date(Date.now() + 6 * 60 * 60 * 1000).toISOString().slice(0, 10) : undefined} value={f[key]} onChange={(e) => set(key)(e.target.value)} />
@@ -76,8 +91,14 @@ function Fields({ user, initial, id }: { user: User; initial: typeof blank; id?:
         {input("hospital", "Hospital name")}
         {input("address", "Full address")}
         <label className="full">Blood group<BloodSelect value={f.bloodGroup} onChange={set("bloodGroup")} /></label>
-        {input("date", "Donation date", "date")}
-        {input("time", "Donation time", "time")}
+        <label className="full date-time-picker" onClick={(event) => openPicker(dateInput.current, event)}>
+          Donation date
+          <input ref={dateInput} required type="date" min={new Date(Date.now() + 6 * 60 * 60 * 1000).toISOString().slice(0, 10)} value={f.date} onChange={(e) => set("date")(e.target.value)} />
+        </label>
+        <label className="full date-time-picker" onClick={(event) => openPicker(timeInput.current, event)}>
+          Donation time
+          <input ref={timeInput} required type="time" value={f.time} onChange={(e) => set("time")(e.target.value)} />
+        </label>
         <label className="full">Why is blood needed?
           <textarea required minLength={5} rows={4} value={f.message} onChange={(e) => set("message")(e.target.value)} />
         </label>
