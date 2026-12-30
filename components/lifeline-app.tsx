@@ -1,7 +1,7 @@
 "use client";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight, Facebook, Instagram, Menu, X } from "lucide-react";
+import { ArrowRight, ArrowUpRight, ChevronDown, Facebook, Instagram, LayoutDashboard, LogOut, Menu, UserRound, X } from "lucide-react";
 import { authClient } from "@/lib/auth-client";
 import { Dashboard } from "./dashboard/shell";
 import { Private, RequestDetails } from "./dashboard/requests";
@@ -16,27 +16,51 @@ import { Eligibility } from "./public/eligibility";
 
 function Header() {
   const [menu, setMenu] = useState(false);
+  const accountRef = useRef<HTMLDetailsElement>(null);
   const { data } = authClient.useSession();
+  useEffect(() => {
+    function closeOutside(event: PointerEvent) {
+      if (accountRef.current && !accountRef.current.contains(event.target as Node)) {
+        accountRef.current.open = false;
+      }
+    }
+    function closeOnEscape(event: KeyboardEvent) {
+      if (event.key === "Escape" && accountRef.current?.open) {
+        accountRef.current.open = false;
+        accountRef.current.querySelector("summary")?.focus();
+      }
+    }
+    document.addEventListener("pointerdown", closeOutside);
+    document.addEventListener("keydown", closeOnEscape);
+    return () => {
+      document.removeEventListener("pointerdown", closeOutside);
+      document.removeEventListener("keydown", closeOnEscape);
+    };
+  }, []);
   return <header className="site-header"><div className="wrap header-inner">
     <Brand />
     <nav className={menu ? "main-nav expanded" : "main-nav"} aria-label="Main navigation">
       <Link href="/donation-requests" onClick={() => setMenu(false)}>Donation Requests</Link>
-      {data ? <>
-        <Link href="/funding" onClick={() => setMenu(false)}>Funding</Link>
-        <details>
-          <summary aria-label="Account menu" style={{ listStyle: "none", cursor: "pointer" }}>
-            {data.user.image
-              // eslint-disable-next-line @next/next/no-img-element
-              ? <img src={data.user.image} alt={data.user.name} width={38} height={38} style={{ borderRadius: "50%", objectFit: "cover" }} />
-              : <span className="blood-badge">{data.user.name[0]?.toUpperCase()}</span>}
-          </summary>
-          <div className="table-actions" style={{ marginTop: 8 }}>
-            <Link href="/dashboard" onClick={() => setMenu(false)}>Dashboard</Link>
-            <button type="button" onClick={async () => { await authClient.signOut(); window.location.assign("/"); }}>Logout</button>
-          </div>
-        </details>
-      </> : <Link className="nav-login" href="/login" onClick={() => setMenu(false)}>Login <ArrowRight size={16} /></Link>}
+      {data ? <Link href="/funding" onClick={() => setMenu(false)}>Funding</Link>
+        : <Link className="nav-login" href="/login" onClick={() => setMenu(false)}>Login <ArrowRight size={16} /></Link>}
     </nav>
+    {data && <details ref={accountRef} className="header-account">
+      <summary aria-label="Account menu">
+        <span className="header-avatar">
+          {data.user.image
+            // eslint-disable-next-line @next/next/no-img-element
+            ? <img src={data.user.image} alt="" width={38} height={38} />
+            : data.user.name[0]?.toUpperCase() || <UserRound size={20} />}
+        </span>
+        <ChevronDown size={16} aria-hidden="true" />
+      </summary>
+      <div className="header-account-panel">
+        <div className="header-account-identity"><strong>{data.user.name}</strong><small>{data.user.email}</small></div>
+        <Link href="/dashboard" onClick={() => { if (accountRef.current) accountRef.current.open = false; setMenu(false); }}><LayoutDashboard size={17} /> Dashboard</Link>
+        <Link href="/dashboard/profile" onClick={() => { if (accountRef.current) accountRef.current.open = false; setMenu(false); }}><UserRound size={17} /> My profile</Link>
+        <button type="button" onClick={async () => { await authClient.signOut(); window.location.assign("/"); }}><LogOut size={17} /> Logout</button>
+      </div>
+    </details>}
     <button className="mobile-toggle icon-button" aria-label="Toggle navigation" onClick={() => setMenu(!menu)}>
       {menu ? <X size={22} /> : <Menu size={22} />}
     </button>

@@ -105,6 +105,86 @@ p {
   align-items: center;
   justify-content: space-between;
 }
+.header-inner > .main-nav {
+  margin-left: auto;
+}
+.header-account {
+  position: relative;
+  margin-left: 30px;
+}
+.header-account summary {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 4px;
+  color: var(--muted);
+  cursor: pointer;
+  list-style: none;
+  border-radius: 24px;
+}
+.header-account summary::-webkit-details-marker {
+  display: none;
+}
+.header-avatar {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: #f1dfe1;
+  color: var(--red-dark);
+  font-weight: 700;
+}
+.header-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.header-account-panel {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  z-index: 10;
+  width: min(250px, calc(100vw - 36px));
+  padding: 7px;
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  background: var(--white);
+  box-shadow: 0 12px 32px #172d3826;
+}
+.header-account-identity {
+  display: grid;
+  padding: 10px 11px 12px;
+  margin-bottom: 5px;
+  border-bottom: 1px solid var(--line);
+  overflow-wrap: anywhere;
+}
+.header-account-identity small {
+  color: var(--muted);
+  font-size: 12px;
+}
+.header-account-panel a,
+.header-account-panel button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 10px 11px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 600;
+  text-align: left;
+}
+.header-account-panel a:hover,
+.header-account-panel button:hover {
+  background: #f6e3e3;
+  color: var(--red-dark);
+}
 .brand {
   display: inline-flex;
   align-items: center;
@@ -825,21 +905,11 @@ textarea {
   padding: 16px 18px;
   border: 1px solid currentColor;
   border-radius: 14px;
+  background: var(--red);
+  color: #fff;
   box-shadow: 0 12px 32px rgba(23, 45, 58, 0.24);
   font-size: 15px;
   line-height: 1.4;
-}
-.toast-success {
-  background: #075e57;
-  color: #fff;
-}
-.toast-error {
-  background: var(--red-dark);
-  color: #fff;
-}
-.toast-info {
-  background: var(--ink);
-  color: #fff;
 }
 .toast-icon {
   flex: none;
@@ -1116,6 +1186,13 @@ tr:last-child td {
   }
   .header-inner {
     height: 68px;
+    gap: 8px;
+  }
+  .header-inner > .main-nav {
+    margin-left: 0;
+  }
+  .header-account {
+    margin-left: auto;
   }
   .brand {
     font-size: 26px;
