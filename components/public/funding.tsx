@@ -8,13 +8,13 @@ import { Plus, Wallet } from "lucide-react";
 
 type Fund = { id: string; name: string; amount: number; date: string };
 
-export function Funding() {
+export function Funding({ dashboard = false }: { dashboard?: boolean }) {
   const [page, setPage] = useState(1);
   const [amount, setAmount] = useState("100");
   const [message, setMessage] = useState("");
   const [busy, setBusy] = useState(false);
   const [showForm, setShowForm] = useState(false);
-  const { data, error, load } = useLoad<{ items: Fund[]; total: number }>("/funding?page=" + page);
+  const { data, error, load } = useLoad<{ items: Fund[]; total: number; totalAmount: number }>("/funding?page=" + page);
 
   // Stripe sends the person back with ?session_id=...
   useEffect(() => {
@@ -22,7 +22,7 @@ export function Funding() {
     if (!sessionId) return;
     api("/funding/confirm", "POST", { sessionId })
       .then(() => {
-        window.history.replaceState(null, "", "/funding");
+        window.history.replaceState(null, "", window.location.pathname);
         setMessage("Thank you. Your fund was saved.");
         load();
       })
@@ -33,7 +33,7 @@ export function Funding() {
     e.preventDefault();
     setBusy(true);
     try {
-      const { url } = await api<{ url: string }>("/funding/checkout", "POST", { amount });
+      const { url } = await api<{ url: string }>("/funding/checkout", "POST", { amount, returnPage: dashboard ? "dashboard" : "public" });
       window.location.assign(url);
     } catch (err) {
       setMessage("Could not start payment: " + (err as Error).message);
@@ -53,8 +53,8 @@ export function Funding() {
       <div className="funding-highlight">
         <span className="funding-icon"><Wallet size={25} /></span>
         <div>
-          <span>Contributions on this page</span>
-          <strong>{data ? "৳" + data.items.reduce((sum, item) => sum + item.amount, 0).toLocaleString("en-BD") : "—"}</strong>
+          <span>Total community funding</span>
+          <strong>{data ? "৳" + data.totalAmount.toLocaleString("en-BD") : "—"}</strong>
         </div>
       </div>
       <section className="funding-records">

@@ -11,12 +11,12 @@ import { Dialog } from "./dialog";
 type User = typeof authClient.$Infer.Session.user;
 type Detail = DonationRequest & { canManage: boolean };
 
-export function Private({ children }: { children: (user: User) => React.ReactNode }) {
+export function Private({ children, requestId }: { children: (user: User) => React.ReactNode; requestId?: string }) {
   const router = useRouter();
   const { data, isPending, error } = authClient.useSession();
   useEffect(() => {
-    if (!isPending && !error && !data) router.replace("/login");
-  }, [isPending, error, data, router]);
+    if (!isPending && !error && !data) router.replace(requestId ? "/login?request=" + encodeURIComponent(requestId) : "/login");
+  }, [isPending, error, data, router, requestId]);
   return <main className="wrap page narrow">{data ? children(data.user) : <p>{error ? "Please reload." : "Loading…"}</p>}</main>;
 }
 

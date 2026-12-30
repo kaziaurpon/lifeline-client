@@ -4,7 +4,7 @@ import Link from "next/link";
 import { ArrowRight, Menu, X } from "lucide-react";
 import { authClient } from "@/lib/auth-client";
 import { Dashboard } from "./dashboard/shell";
-import { Private, RequestForm, RequestDetails } from "./dashboard/requests";
+import { Private, RequestDetails } from "./dashboard/requests";
 import { Funding } from "./public/funding";
 import { Brand } from "./brand";
 import { Home } from "./home";
@@ -98,7 +98,7 @@ export function LifelineApp({ path }: { path: string }) {
   else if (path === "/login" || path === "/register") content = (
     <main className="wrap"><AuthForm register={path === "/register"} /></main>
   );
-  else if (path.startsWith("/requests/")) content = <Private>{(user) => <RequestDetails user={user} id={path.split("/")[2]} />}</Private>;
+  else if (path.startsWith("/requests/")) content = <Private requestId={path.split("/")[2]}>{(user) => <RequestDetails user={user} id={path.split("/")[2]} />}</Private>;
   else if (path === "/funding") content = <Private>{() => <Funding />}</Private>;
   else if (path.startsWith("/requests/")) content = (
     <main className="wrap page narrow">

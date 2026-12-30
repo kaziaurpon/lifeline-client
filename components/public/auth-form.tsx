@@ -1,5 +1,5 @@
 "use client";
-import { useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import { ArrowRight } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -18,6 +18,10 @@ export function AuthForm({
   const [message, setMessage] = useState("");
   const router = useRouter();
   const [busy, setBusy] = useState(false);
+  const { data: session, isPending } = authClient.useSession();
+  useEffect(() => {
+    if (!isPending && session && !busy) router.replace("/dashboard");
+  }, [isPending, session, busy, router]);
   async function submit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const form = new FormData(e.currentTarget);
@@ -36,7 +40,8 @@ export function AuthForm({
           })
         : await authClient.signIn.email({ email, password });
       if (error) throw new Error(error.message);
-      router.push("/dashboard");
+      const requestId = !register ? new URLSearchParams(window.location.search).get("request") : null;
+      router.replace(requestId ? "/requests/" + encodeURIComponent(requestId) : "/dashboard");
     } catch (err) {
       setMessage("Could not continue: " + (err as Error).message);
       setBusy(false);
