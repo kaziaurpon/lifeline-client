@@ -54,7 +54,7 @@ export function Funding({ dashboard = false }: { dashboard?: boolean }) {
         <span className="funding-icon"><Wallet size={25} /></span>
         <div>
           <span>Total community funding</span>
-          <strong>{data ? "৳" + data.totalAmount.toLocaleString("en-BD") : "—"}</strong>
+          <strong>{typeof data?.totalAmount === "number" ? "৳" + data.totalAmount.toLocaleString("en-BD") : "—"}</strong>
         </div>
       </div>
       <section className="funding-records">
