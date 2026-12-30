@@ -19,7 +19,7 @@ export function HeroArt() {
         />
       </div>
       <figcaption className="art-caption" aria-hidden="true">
-        <span>FIG. 01</span>
+        <span className="art-caption-drop">🩸</span>
         <span>THE DONOR NETWORK</span>
         <Activity size={17} />
       </figcaption>

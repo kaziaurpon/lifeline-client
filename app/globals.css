@@ -417,17 +417,26 @@ p {
   height: auto;
 }
 .art-caption {
+  position: relative;
   min-height: 38px;
   color: #664d48;
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: center;
   padding: 4px 12px 0;
   font-size: 9px;
   letter-spacing: 0.17em;
   font-weight: 750;
 }
+.art-caption-drop {
+  position: absolute;
+  left: 12px;
+  font-size: 16px;
+  letter-spacing: normal;
+}
 .art-caption > svg {
+  position: absolute;
+  right: 12px;
   color: var(--red);
 }
 .hero-art-badge {
