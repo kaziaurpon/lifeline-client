@@ -10,6 +10,7 @@ import { RequestForm, RequestList } from "./requests";
 import { AllUsers } from "./users";
 import { Overview } from "./overview";
 import { DonorOverview } from "./donor-overview";
+import { Funding } from "../public/funding";
 
 export function Dashboard({ path }: { path: string }) {
   const router = useRouter();
@@ -26,6 +27,7 @@ export function Dashboard({ path }: { path: string }) {
   const links = [
     ["/dashboard", "Home"], ["/dashboard/profile", "Profile"],
     ["/dashboard/my-donation-requests", "My requests"], ["/dashboard/create-donation-request", "Create request"],
+    ["/dashboard/funding", "Funding"],
     ...(staff ? [["/dashboard/all-blood-donation-request", "All requests"]] : []),
     ...(admin ? [["/dashboard/all-users", "All users"]] : []),
   ];
@@ -37,6 +39,7 @@ export function Dashboard({ path }: { path: string }) {
     </>
   );
   else if (path === "/dashboard/profile") content = <ProfileForm key={user.id} user={user} />;
+  else if (path === "/dashboard/funding") content = <Funding />;
   else if (path === "/dashboard/create-donation-request") content = <RequestForm user={user} />;
   else if (path.startsWith("/dashboard/edit/")) content = <RequestForm user={user} id={path.split("/")[3]} />;
   else if (path === "/dashboard/my-donation-requests") content = <RequestList key="mine" user={user} scope="mine" />;

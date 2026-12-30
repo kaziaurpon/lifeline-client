@@ -10,6 +10,7 @@ const pages = new Set([
   "/funding",
   "/dashboard",
   "/dashboard/profile",
+  "/dashboard/funding",
   "/dashboard/my-donation-requests",
   "/dashboard/create-donation-request",
   "/dashboard/all-users",

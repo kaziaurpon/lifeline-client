@@ -3,6 +3,8 @@ import { useEffect, useState, type FormEvent } from "react";
 import { api } from "@/lib/api";
 import { Toast } from "../ui";
 import { Pager, useLoad } from "../dashboard/requests";
+import { Dialog } from "../dashboard/dialog";
+import { Plus, Wallet } from "lucide-react";
 
 type Fund = { id: string; name: string; amount: number; date: string };
 
@@ -11,6 +13,7 @@ export function Funding() {
   const [amount, setAmount] = useState("100");
   const [message, setMessage] = useState("");
   const [busy, setBusy] = useState(false);
+  const [showForm, setShowForm] = useState(false);
   const { data, error, load } = useLoad<{ items: Fund[]; total: number }>("/funding?page=" + page);
 
   // Stripe sends the person back with ?session_id=...
@@ -38,26 +41,48 @@ export function Funding() {
     }
   }
   return (
-    <>
-      <h1>Funding</h1>
+    <div className="funding-workspace">
+      <div className="funding-heading">
+        <div>
+          <div className="dashboard-kicker">Small gifts, big impact</div>
+          <h1>Community funding</h1>
+          <p>Every contribution helps keep lifesaving work moving.</p>
+        </div>
+        <button className="btn primary" onClick={() => setShowForm(true)}><Plus size={18} /> Give a fund</button>
+      </div>
+      <div className="funding-highlight">
+        <span className="funding-icon"><Wallet size={25} /></span>
+        <div>
+          <span>Contributions on this page</span>
+          <strong>{data ? "৳" + data.items.reduce((sum, item) => sum + item.amount, 0).toLocaleString("en-BD") : "—"}</strong>
+        </div>
+      </div>
+      <section className="funding-records">
+        <div className="recent-heading">
+          <div><div className="dashboard-kicker">Community generosity</div><h2>Recent contributions</h2></div>
+          {data && <span className="funding-count">{data.total} contributions</span>}
+        </div>
+        {!data ? <p>{error || "Loading…"}</p> : data.items.length === 0 ? <p>No contributions yet.</p> : (
+          <div className="table-scroll">
+            <table>
+              <thead><tr><th>Contributor</th><th>Amount</th><th>Date</th></tr></thead>
+              <tbody>{data.items.map((f) => (
+                <tr key={f.id}><td><span className="funding-person"><span className="funding-avatar">{f.name.split(" ").filter(Boolean).slice(0, 2).map(part => part[0]).join("").toUpperCase()}</span><strong>{f.name}</strong></span></td><td>৳{f.amount.toLocaleString("en-BD")}</td><td>{new Date(f.date).toLocaleDateString("en-GB")}</td></tr>
+              ))}</tbody>
+            </table>
+          </div>
+        )}
+        {data && <Pager page={page} pages={Math.max(1, Math.ceil(data.total / 10))} setPage={setPage} />}
+      </section>
+      {showForm && <Dialog title="Give a fund" close={() => setShowForm(false)}>
       <form className="form-grid" onSubmit={give}>
         <label className="full">Amount (৳100 to ৳10,000)
           <input type="number" min={100} max={10000} step={1} required value={amount} onChange={(e) => setAmount(e.target.value)} />
         </label>
-        <button className="btn primary full" disabled={busy}>Give Fund</button>
+        <button className="btn primary full" disabled={busy}>{busy ? "Opening checkout…" : "Continue to checkout"}</button>
       </form>
-      {!data ? <p>{error || "Loading…"}</p> : data.items.length === 0 ? <p>No funds yet.</p> : (
-        <div className="table-scroll" style={{ marginTop: 20 }}>
-          <table>
-            <thead><tr><th>Name</th><th>Amount</th><th>Date</th></tr></thead>
-            <tbody>{data.items.map((f) => (
-              <tr key={f.id}><td>{f.name}</td><td>৳{f.amount.toLocaleString("en-BD")}</td><td>{new Date(f.date).toLocaleDateString("en-GB")}</td></tr>
-            ))}</tbody>
-          </table>
-        </div>
-      )}
-      {data && <Pager page={page} pages={Math.max(1, Math.ceil(data.total / 10))} setPage={setPage} />}
+      </Dialog>}
       <Toast message={message} />
-    </>
+    </div>
   );
 }
