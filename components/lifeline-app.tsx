@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight, ChevronDown, Facebook, HeartPulse, Instagram, LayoutDashboard, LogOut, Menu, UserRound, Wallet, X } from "lucide-react";
+import { ArrowRight, ArrowUpRight, ChevronDown, Facebook, HeartPulse, Instagram, LayoutDashboard, LogOut, Menu, Search, UserRound, Wallet, X } from "lucide-react";
 import { authClient } from "@/lib/auth-client";
 import { Dashboard } from "./dashboard/shell";
 import { Private, RequestDetails } from "./dashboard/requests";
@@ -37,13 +37,14 @@ function Header({ path }: { path: string }) {
       document.removeEventListener("keydown", closeOnEscape);
     };
   }, []);
-  return <header className="site-header"><div className="wrap header-inner">
+  return <header className="site-header"><div className={`wrap header-inner${data ? "" : " logged-out-header"}`}>
     <Brand />
     <nav className={menu ? "main-nav expanded" : "main-nav"} aria-label="Main navigation">
       <Link className="nav-pill" href="/donation-requests" aria-current={path === "/donation-requests" ? "page" : undefined} onClick={() => setMenu(false)}><HeartPulse size={16} aria-hidden="true" /> Donation Requests</Link>
+      {!data && <Link className="nav-pill" href="/search" aria-current={path === "/search" ? "page" : undefined} onClick={() => setMenu(false)}><Search size={16} aria-hidden="true" /> Find a donor</Link>}
       {data && <Link className="nav-pill" href="/funding" aria-current={path === "/funding" ? "page" : undefined} onClick={() => setMenu(false)}><Wallet size={16} aria-hidden="true" /> Funding</Link>}
     </nav>
-    <div className="header-tools">
+    <div className={`header-tools${data ? "" : " logged-out-tools"}`}>
     {data && <details ref={accountRef} className="header-account">
       <summary aria-label="Account menu">
         <span className="header-avatar">
@@ -62,7 +63,10 @@ function Header({ path }: { path: string }) {
         <button type="button" onClick={async () => { await authClient.signOut(); window.location.assign("/"); }}><LogOut size={17} /> Logout</button>
       </div>
     </details>}
-    {!data && <Link className="nav-login" href="/login" onClick={() => setMenu(false)}>Login <ArrowRight size={16} aria-hidden="true" /></Link>}
+    {!data && <>
+      <Link className="nav-login" href="/login" onClick={() => setMenu(false)}>Sign in</Link>
+      <Link className="nav-join" href="/register" onClick={() => setMenu(false)}>Join as a donor <ArrowRight size={16} aria-hidden="true" /></Link>
+    </>}
     <button className="mobile-toggle icon-button" aria-label="Toggle navigation" onClick={() => setMenu(!menu)}>
       {menu ? <X size={22} /> : <Menu size={22} />}
     </button>
