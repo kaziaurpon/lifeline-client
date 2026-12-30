@@ -509,6 +509,9 @@ p {
   color: #c3cfcc;
   font-size: 12px;
 }
+.footer-credit {
+  text-align: right;
+}
 .page {
   padding-block: 50px 80px;
   min-height: 55vh;
@@ -1186,6 +1189,9 @@ tr:last-child td {
   }
   .footer-bottom {
     flex-direction: column;
+  }
+  .footer-credit {
+    text-align: left;
   }
   .form-grid {
     grid-template-columns: 1fr;

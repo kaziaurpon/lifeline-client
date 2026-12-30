@@ -80,7 +80,7 @@ function Footer() {
         </div>
         <div className="footer-bottom">
           <span>© 2026 Lifeline. Blood Donation Network.</span>
-          <span>Made for community care</span>
+          <span className="footer-credit">Made for community care<br />Made by <strong>Kazi Aurpon</strong></span>
         </div>
       </div>
     </footer>
