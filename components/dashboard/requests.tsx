@@ -138,7 +138,14 @@ export function RequestList({ user, scope, preview = false }: { user: User; scop
                   <Link href={"/requests/" + r.id}>View</Link>
                   {fullControl && <Link href={"/dashboard/edit/" + r.id}>Edit</Link>}
                   {fullControl && <button onClick={() => setRemove(r.id)}>Delete</button>}
-                  {r.status === "inprogress" && (["done", "canceled"] as const).map((next) => (
+                  {scope === "all" && !fullControl ? (
+                    <select className="staff-status-select" aria-label={`Status for ${r.recipientName}`}
+                      value={r.status} disabled={r.status !== "inprogress"}
+                      onChange={e => act(`/requests/${r.id}/status`, "PATCH", { status: e.target.value })}>
+                      <option value={r.status}>{r.status === "inprogress" ? "In progress" : r.status[0].toUpperCase() + r.status.slice(1)}</option>
+                      {r.status === "inprogress" && <><option value="done">Done</option><option value="canceled">Canceled</option></>}
+                    </select>
+                  ) : r.status === "inprogress" && (["done", "canceled"] as const).map((next) => (
                     <button key={next} onClick={() => act(`/requests/${r.id}/status`, "PATCH", { status: next })}>
                       {next === "done" ? "Done" : "Cancel"}
                     </button>

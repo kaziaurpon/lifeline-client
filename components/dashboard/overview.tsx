@@ -1,7 +1,7 @@
 "use client";
 import { useState, type ComponentProps } from "react";
 import Link from "next/link";
-import { ArrowRight, Droplet, Users, Wallet, Plus, Heart, UserRound } from "lucide-react";
+import { ArrowRight, Droplet, Users, Wallet, Plus, Heart, UserRound, Sparkles } from "lucide-react";
 import { Bar, BarChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import { RequestList, useLoad } from "./requests";
 
@@ -24,7 +24,7 @@ export function Overview({ user }: { user: User }) {
   return <div className="staff-workspace">
     <div className="donor-welcome">
       <div><div className="dashboard-kicker">Your dashboard</div>
-        <h1>Welcome, {user.name.split(" ")[0]}</h1>
+        <h1>Welcome, {user.name.split(" ")[0]} <Sparkles className="staff-greeting-icon" size={23} /></h1>
         <p>Here’s what’s happening in your blood donation community.</p>
       </div>
       <Link className="btn primary" href="/dashboard/create-donation-request"><Plus size={18} /> New request</Link>
@@ -41,6 +41,7 @@ export function Overview({ user }: { user: User }) {
           <span className="donor-action-icon"><Icon size={19} /></span>
           <span><strong>{title}</strong><small>{description}</small></span><ArrowRight size={16} />
         </Link>)}
+        <div className="staff-note"><Sparkles size={18} /><span>One donation can help save up to <strong>three lives.</strong></span></div>
       </aside>
     </div>
     <section className="staff-chart">
