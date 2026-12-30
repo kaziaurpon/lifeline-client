@@ -1,15 +1,13 @@
 import Link from "next/link";
 import {
   ArrowRight,
-  ArrowUpRight,
   HeartPulse,
   Search,
-  ClipboardList,
-  HandHeart,
   Phone,
 } from "lucide-react";
 import { Button } from "./ui/button";
 import { HeroArt } from "./hero-art";
+import { StepCards } from "./step-cards";
 import { ContactForm } from "./public/contact-form";
 export function Home() {
   const contactPhone = process.env.NEXT_PUBLIC_CONTACT_PHONE || "+8801906118361";
@@ -58,48 +56,7 @@ export function Home() {
             </div>
             <p>Three simple ways to take part in the Lifeline community.</p>
           </div>
-          <div className="steps-grid">
-            {[
-              {
-                icon: HandHeart,
-                n: "01",
-                title: "Become a donor",
-                text: "Create your donor profile and share your blood group and location.",
-                href: "/register",
-                link: "Join the network",
-              },
-              {
-                icon: Search,
-                n: "02",
-                title: "Find a donor",
-                text: "Search by blood group and location to find a potential match.",
-                href: "/search",
-                link: "Search donors",
-              },
-              {
-                icon: ClipboardList,
-                n: "03",
-                title: "Share a request",
-                text: "Explore current requests or create one when someone needs blood.",
-                href: "/donation-requests",
-                link: "View requests",
-              },
-            ].map(({ icon: Icon, ...s }) => (
-              <Link className="step-card" href={s.href} key={s.n}>
-                <div className="card-top">
-                  <span className="icon-box">
-                    <Icon size={23} strokeWidth={1.7} />
-                  </span>
-                  <span className="card-number">{s.n} / 03</span>
-                </div>
-                <h3>{s.title}</h3>
-                <p>{s.text}</p>
-                <span className="text-link">
-                  {s.link} <ArrowUpRight size={16} />
-                </span>
-              </Link>
-            ))}
-          </div>
+          <StepCards />
         </div>
       </section>
       <section className="wrap info-section">
