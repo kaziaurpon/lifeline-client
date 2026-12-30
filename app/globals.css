@@ -368,14 +368,16 @@ p {
 .hero-note svg {
   color: var(--teal);
 }
- .hero-art {
+.hero-art {
+  position: relative;
+  width: min(100%, 440px);
+  justify-self: center;
   margin: 0;
   padding: 8px;
   min-width: 0;
   border: 1px solid #d6b9af;
   border-radius: 24px;
-  overflow: hidden;
-  background: linear-gradient(145deg, #f7e8e1, #ead1c8);
+  background: linear-gradient(145deg, #f9efeb, #e9d0c9);
   box-shadow: 0 22px 55px rgba(91, 45, 44, 0.12);
 }
 .hero-art-header {
@@ -406,8 +408,8 @@ p {
   justify-content: center;
   overflow: hidden;
   border: 1px solid #e1cfc7;
-  border-radius: 16px;
-  background: #f8f8f8;
+  border-radius: 17px;
+  background: #f5e8e7;
 }
 .hero-donation-image {
   display: block;
@@ -425,8 +427,31 @@ p {
   letter-spacing: 0.17em;
   font-weight: 750;
 }
-.art-caption span:last-child {
-  font-size: 16px;
+.art-caption > svg {
+  color: var(--red);
+}
+.hero-art-badge {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border: 1px solid #d7b2b6;
+  border-radius: 13px;
+  color: var(--red);
+  background: #fff8f4;
+  box-shadow: 0 5px 14px rgba(91, 45, 44, 0.12);
+  pointer-events: none;
+}
+.hero-art-badge-drop {
+  top: 17%;
+  right: -12px;
+  transform: rotate(9deg);
+}
+.hero-art-badge-pulse {
+  bottom: 14%;
+  left: -12px;
+  transform: rotate(-8deg);
 }
 @keyframes art-in {
   from {
@@ -1315,7 +1340,13 @@ tr:last-child td {
     margin-top: 20px;
   }
   .hero-art {
-    max-width: 540px;
+    max-width: 440px;
+  }
+  .hero-art-badge-drop {
+    right: 5px;
+  }
+  .hero-art-badge-pulse {
+    left: 5px;
   }
   .steps-section {
     padding: 35px 0;

@@ -1,5 +1,6 @@
 import Image from "next/image";
-import { HeartPulse } from "lucide-react";
+import { Activity, Droplet, HeartPulse } from "lucide-react";
+import donationArtwork from "../public/images/blood-donation-hero.avif";
 
 export function HeroArt() {
   return (
@@ -10,10 +11,8 @@ export function HeroArt() {
       </div>
       <div className="hero-art-image">
         <Image
-          src="/images/blood-donation-hero.avif"
+          src={donationArtwork}
           alt="Illustration of hands holding a blood donation bag beside a heart"
-          width={722}
-          height={740}
           unoptimized
           preload
           className="hero-donation-image"
@@ -22,8 +21,14 @@ export function HeroArt() {
       <figcaption className="art-caption" aria-hidden="true">
         <span>FIG. 01</span>
         <span>THE DONOR NETWORK</span>
-        <span>✳</span>
+        <Activity size={17} />
       </figcaption>
+      <span className="hero-art-badge hero-art-badge-drop" aria-hidden="true">
+        <Droplet size={19} />
+      </span>
+      <span className="hero-art-badge hero-art-badge-pulse" aria-hidden="true">
+        <Activity size={19} />
+      </span>
     </figure>
   );
 }
