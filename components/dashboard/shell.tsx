@@ -9,6 +9,7 @@ import { ProfileForm } from "./profile";
 import { RequestForm, RequestList } from "./requests";
 import { AllUsers } from "./users";
 import { Overview } from "./overview";
+import { DonorOverview } from "./donor-overview";
 
 export function Dashboard({ path }: { path: string }) {
   const router = useRouter();
@@ -32,8 +33,7 @@ export function Dashboard({ path }: { path: string }) {
   let content: React.ReactNode = <p>Page not found.</p>;
   if (path === "/dashboard") content = (
     <>
-      <h1>Welcome, {user.name}</h1>
-      {staff ? <Overview /> : <RequestList user={user} scope="recent" />}
+      {staff ? <><h1>Welcome, {user.name}</h1><Overview /></> : <DonorOverview user={user} />}
     </>
   );
   else if (path === "/dashboard/profile") content = <ProfileForm key={user.id} user={user} />;

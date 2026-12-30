@@ -109,11 +109,14 @@ export function RequestList({ user, scope }: { user: User; scope: "recent" | "mi
     }
     setRemove("");
   }
-  if (scope === "recent" && !data?.total) return error ? <p>{error}</p> : null;
+  if (scope === "recent" && data && data.total === 0) return null;
   const pages = Math.max(1, Math.ceil((data?.total ?? 0) / 10));
   return (
     <>
-      <h2>{scope === "recent" ? "Recent requests" : scope === "mine" ? "My donation requests" : "All donation requests"}</h2>
+      {scope === "recent" ? <div className="recent-heading">
+        <div><div className="dashboard-kicker">Your activity</div><h2>Your recent requests</h2></div>
+        <Link className="dashboard-text-link" href="/dashboard/my-donation-requests">View all →</Link>
+      </div> : <h2>{scope === "mine" ? "My donation requests" : "All donation requests"}</h2>}
       {scope !== "recent" && (
         <label>Filter by status{" "}
           <select value={status} onChange={(e) => { setStatus(e.target.value); setPage(1); }}>
@@ -148,7 +151,6 @@ export function RequestList({ user, scope }: { user: User; scope: "recent" | "mi
         </div>
       )}
       {scope !== "recent" && data && <Pager page={page} pages={pages} setPage={setPage} />}
-      {scope === "recent" && <Link className="btn secondary" href="/dashboard/my-donation-requests">View my all request</Link>}
       {remove && (
         <Dialog title="Delete this request?" close={() => setRemove("")}>
           <button className="btn primary" onClick={() => act("/requests/" + remove, "DELETE")}>Yes, delete</button>
