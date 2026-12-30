@@ -23,8 +23,18 @@ function Header() {
       <Link href="/donation-requests" onClick={() => setMenu(false)}>Donation Requests</Link>
       {data ? <>
         <Link href="/funding" onClick={() => setMenu(false)}>Funding</Link>
-        <Link href="/dashboard" onClick={() => setMenu(false)}>Dashboard</Link>
-        <button type="button" className="btn secondary" onClick={async () => { await authClient.signOut(); window.location.assign("/"); }}>Logout</button>
+        <details>
+          <summary aria-label="Account menu" style={{ listStyle: "none", cursor: "pointer" }}>
+            {data.user.image
+              // eslint-disable-next-line @next/next/no-img-element
+              ? <img src={data.user.image} alt={data.user.name} width={38} height={38} style={{ borderRadius: "50%", objectFit: "cover" }} />
+              : <span className="blood-badge">{data.user.name[0]?.toUpperCase()}</span>}
+          </summary>
+          <div className="table-actions" style={{ marginTop: 8 }}>
+            <Link href="/dashboard" onClick={() => setMenu(false)}>Dashboard</Link>
+            <button type="button" onClick={async () => { await authClient.signOut(); window.location.assign("/"); }}>Logout</button>
+          </div>
+        </details>
       </> : <Link className="nav-login" href="/login" onClick={() => setMenu(false)}>Login <ArrowRight size={16} /></Link>}
     </nav>
     <button className="mobile-toggle icon-button" aria-label="Toggle navigation" onClick={() => setMenu(!menu)}>
