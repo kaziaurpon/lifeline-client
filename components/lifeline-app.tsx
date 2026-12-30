@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight, ChevronDown, Facebook, Instagram, LayoutDashboard, LogOut, Menu, UserRound, X } from "lucide-react";
+import { ArrowRight, ArrowUpRight, ChevronDown, Facebook, HeartPulse, Instagram, LayoutDashboard, LogOut, Menu, UserRound, Wallet, X } from "lucide-react";
 import { authClient } from "@/lib/auth-client";
 import { Dashboard } from "./dashboard/shell";
 import { Private, RequestDetails } from "./dashboard/requests";
@@ -14,7 +14,7 @@ import { RequestCards } from "./public/request-board";
 import { DonorSearch } from "./public/donor-search";
 import { Eligibility } from "./public/eligibility";
 
-function Header() {
+function Header({ path }: { path: string }) {
   const [menu, setMenu] = useState(false);
   const accountRef = useRef<HTMLDetailsElement>(null);
   const { data } = authClient.useSession();
@@ -40,10 +40,10 @@ function Header() {
   return <header className="site-header"><div className="wrap header-inner">
     <Brand />
     <nav className={menu ? "main-nav expanded" : "main-nav"} aria-label="Main navigation">
-      <Link href="/donation-requests" onClick={() => setMenu(false)}>Donation Requests</Link>
-      {data ? <Link href="/funding" onClick={() => setMenu(false)}>Funding</Link>
-        : <Link className="nav-login" href="/login" onClick={() => setMenu(false)}>Login <ArrowRight size={16} /></Link>}
+      <Link className="nav-pill" href="/donation-requests" aria-current={path === "/donation-requests" ? "page" : undefined} onClick={() => setMenu(false)}><HeartPulse size={16} aria-hidden="true" /> Donation Requests</Link>
+      {data && <Link className="nav-pill" href="/funding" aria-current={path === "/funding" ? "page" : undefined} onClick={() => setMenu(false)}><Wallet size={16} aria-hidden="true" /> Funding</Link>}
     </nav>
+    <div className="header-tools">
     {data && <details ref={accountRef} className="header-account">
       <summary aria-label="Account menu">
         <span className="header-avatar">
@@ -52,6 +52,7 @@ function Header() {
             ? <img src={data.user.image} alt="" width={38} height={38} />
             : data.user.name[0]?.toUpperCase() || <UserRound size={20} />}
         </span>
+        <span className="header-account-name">{data.user.name}</span>
         <ChevronDown size={16} aria-hidden="true" />
       </summary>
       <div className="header-account-panel">
@@ -61,9 +62,11 @@ function Header() {
         <button type="button" onClick={async () => { await authClient.signOut(); window.location.assign("/"); }}><LogOut size={17} /> Logout</button>
       </div>
     </details>}
+    {!data && <Link className="nav-login" href="/login" onClick={() => setMenu(false)}>Login <ArrowRight size={16} aria-hidden="true" /></Link>}
     <button className="mobile-toggle icon-button" aria-label="Toggle navigation" onClick={() => setMenu(!menu)}>
       {menu ? <X size={22} /> : <Menu size={22} />}
     </button>
+    </div>
   </div></header>;
 }
 function Footer() {
@@ -145,5 +148,5 @@ export function LifelineApp({ path }: { path: string }) {
       <Link className="btn primary" href="/">Back to home <ArrowRight size={16} /></Link>
     </main>
   );
-  return <><Header />{content}<Footer /><Chat /></>;
+  return <><Header path={path} />{content}<Footer /><Chat /></>;
 }
