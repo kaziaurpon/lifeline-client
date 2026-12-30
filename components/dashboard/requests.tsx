@@ -2,6 +2,7 @@
 import { useCallback, useEffect, useRef, useState, type FormEvent, type MouseEvent } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+import { ArrowLeft } from "lucide-react";
 import { authClient } from "@/lib/auth-client";
 import { api } from "@/lib/api";
 import type { DonationRequest } from "@/lib/types";
@@ -202,6 +203,7 @@ export function Pager({ page, pages, setPage }: { page: number; pages: number; s
 }
 
 export function RequestDetails({ user, id }: { user: User; id: string }) {
+  const router = useRouter();
   const { data: r, error, load } = useLoad<Detail>("/requests/" + id);
   const [open, setOpen] = useState(false);
   const [message, setMessage] = useState("");
@@ -224,8 +226,17 @@ export function RequestDetails({ user, id }: { user: User; id: string }) {
     ["Message", r.message], ["Status", r.status],
     ...(r.donorName ? [["Donor", `${r.donorName} (${r.donorEmail})`]] : []),
   ];
+  const backHref = user.role === "admin" || user.role === "volunteer"
+    ? "/dashboard"
+    : r.requesterEmail === user.email
+      ? "/dashboard/my-donation-requests"
+      : "/donation-requests";
   return (
     <>
+      <button className="request-detail-back" type="button" onClick={() => {
+        if (window.history.length > 1) router.back();
+        else router.push(backHref);
+      }}><ArrowLeft size={17} aria-hidden="true" /> Back</button>
       <div className="request-detail-heading">
         <div><div className="dashboard-kicker">Donation request</div><h1>Request details</h1></div>
         <span className="detail-blood">{r.bloodGroup}</span>

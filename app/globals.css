@@ -1856,6 +1856,27 @@ tr:last-child td {
 }
 
 /* Request details and small-screen tables */
+.request-detail-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 22px;
+  padding: 10px 15px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--white);
+  color: var(--red-dark);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: border-color 160ms ease, background 160ms ease, transform 160ms ease;
+}
+.request-detail-back:hover {
+  border-color: var(--red);
+  background: #f8e8e7;
+  transform: translateX(-2px);
+}
 .request-detail-heading { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-bottom: 22px; }
 .request-detail-heading h1 { margin: 6px 0 0; }
 .detail-blood { display: grid; place-items: center; min-width: 72px; height: 72px; border-radius: 18px; background: #f5dddd; color: var(--red-dark); font-size: 30px; font-weight: 800; }
