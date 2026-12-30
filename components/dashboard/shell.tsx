@@ -2,7 +2,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { Menu } from "lucide-react";
+import { Menu, LayoutDashboard, UserRound, Heart, Plus, Wallet, Users } from "lucide-react";
 import { authClient } from "@/lib/auth-client";
 import { Brand } from "../brand";
 import { ProfileForm } from "./profile";
@@ -35,7 +35,7 @@ export function Dashboard({ path }: { path: string }) {
   let content: React.ReactNode = <p>Page not found.</p>;
   if (path === "/dashboard") content = (
     <>
-      {staff ? <><h1>Welcome, {user.name}</h1><Overview /></> : <DonorOverview user={user} />}
+      {staff ? <Overview user={user} /> : <DonorOverview user={user} />}
     </>
   );
   else if (path === "/dashboard/profile") content = <ProfileForm key={user.id} user={user} />;
@@ -49,8 +49,12 @@ export function Dashboard({ path }: { path: string }) {
     <div className="dashboard">
       <aside className={open ? "sidebar open" : "sidebar"}>
         <Brand />
+        <div className="side-label">Workspace</div>
         <nav onClick={() => setOpen(false)}>
-          {links.map(([href, label]) => <Link key={href} href={href} className={path === href ? "active" : ""}>{label}</Link>)}
+          {links.map(([href, label]) => {
+            const Icon = ({ Home: LayoutDashboard, Profile: UserRound, "My requests": Heart, "Create request": Plus, Funding: Wallet, "All requests": Heart, "All users": Users } as const)[label as "Home"];
+            return <Link key={href} href={href} className={path === href ? "active" : ""}><Icon size={18} />{label}</Link>;
+          })}
           <Link href="/">Back to website</Link>
           <button className="side-logout" onClick={async () => { await authClient.signOut(); window.location.assign("/"); }}>Logout</button>
         </nav>

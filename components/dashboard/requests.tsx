@@ -89,7 +89,7 @@ function Fields({ user, initial, id }: { user: User; initial: typeof blank; id?:
 }
 
 type Row = DonationRequest;
-export function RequestList({ user, scope }: { user: User; scope: "recent" | "mine" | "all" }) {
+export function RequestList({ user, scope, preview = false }: { user: User; scope: "recent" | "mine" | "all"; preview?: boolean }) {
   const [page, setPage] = useState(1);
   const [status, setStatus] = useState("");
   const path = scope === "recent" ? "/requests/mine?limit=3"
@@ -112,12 +112,12 @@ export function RequestList({ user, scope }: { user: User; scope: "recent" | "mi
   if (scope === "recent" && data && data.total === 0) return null;
   const pages = Math.max(1, Math.ceil((data?.total ?? 0) / 10));
   return (
-    <>
-      {scope === "recent" ? <div className="recent-heading">
+    <div className={scope === "all" ? "staff-request-list" : undefined}>
+      {preview ? <div className="recent-heading"><div><div className="dashboard-kicker">Community</div><h2>Recent requests</h2></div><Link className="dashboard-text-link" href="/dashboard/all-blood-donation-request">View all →</Link></div> : scope === "all" ? <div className="staff-page-heading"><div><div className="dashboard-kicker">Community management</div><h1>All donation requests</h1><p>Manage blood requests across the community.</p></div><Link className="btn primary" href="/dashboard/create-donation-request">+ New request</Link></div> : scope === "recent" ? <div className="recent-heading">
         <div><div className="dashboard-kicker">Your activity</div><h2>Your recent requests</h2></div>
         <Link className="dashboard-text-link" href="/dashboard/my-donation-requests">View all →</Link>
       </div> : <h2>{scope === "mine" ? "My donation requests" : "All donation requests"}</h2>}
-      {scope !== "recent" && (
+      {scope === "all" && !preview ? <div className="staff-filter-bar"><div className="tabs">{["", "pending", "inprogress", "done", "canceled"].map((v) => <button key={v} className={status === v ? "selected" : ""} onClick={() => { setStatus(v); setPage(1); }}>{({ "": "All", pending: "Pending", inprogress: "In progress", done: "Done", canceled: "Canceled" } as Record<string, string>)[v]}</button>)}</div><span>{data?.total ?? 0} requests</span></div> : scope !== "recent" && (
         <label>Filter by status{" "}
           <select value={status} onChange={(e) => { setStatus(e.target.value); setPage(1); }}>
             <option value="">All</option>
@@ -128,13 +128,12 @@ export function RequestList({ user, scope }: { user: User; scope: "recent" | "mi
       {!data ? <p>{error || "Loading…"}</p> : data.items.length === 0 ? <p>No requests found.</p> : (
         <div className="table-scroll">
           <table>
-            <thead><tr>{["Recipient", "Location", "Date", "Time", "Group", "Status", "Donor", "Actions"].map((h) => <th key={h}>{h}</th>)}</tr></thead>
-            <tbody>{data.items.map((r) => (
+            <thead><tr>{["Recipient", "Location", "Date & time", "Blood", "Status", "Actions"].map((h) => <th key={h}>{h}</th>)}</tr></thead>
+            <tbody>{(preview ? data.items.slice(0, 3) : data.items).map((r) => (
               <tr key={r.id}>
-                <td>{r.recipientName}</td><td>{r.upazila}, {r.district}</td>
-                <td>{formatDate(r.date)}</td><td>{formatTime(r.time)}</td>
-                <td>{r.bloodGroup}</td><td>{r.status}</td>
-                <td>{r.status === "inprogress" ? <>{r.donorName}<br />{r.donorEmail}</> : "—"}</td>
+                <td><strong>{r.recipientName}</strong><small>By {r.requesterName}</small></td><td>{r.upazila}, {r.district}</td>
+                <td>{formatDate(r.date)}<small>{formatTime(r.time)}</small></td>
+                <td><span className="staff-blood">{r.bloodGroup}</span></td><td><span className={"staff-status " + r.status}>{r.status === "inprogress" ? "In progress" : r.status}</span>{r.status === "inprogress" && <small>{r.donorName}<br />{r.donorEmail}</small>}</td>
                 <td><div className="table-actions">
                   <Link href={"/requests/" + r.id}>View</Link>
                   {fullControl && <Link href={"/dashboard/edit/" + r.id}>Edit</Link>}
@@ -150,14 +149,14 @@ export function RequestList({ user, scope }: { user: User; scope: "recent" | "mi
           </table>
         </div>
       )}
-      {scope !== "recent" && data && <Pager page={page} pages={pages} setPage={setPage} />}
+      {scope !== "recent" && !preview && data && <Pager page={page} pages={pages} setPage={setPage} />}
       {remove && (
         <Dialog title="Delete this request?" close={() => setRemove("")}>
           <button className="btn primary" onClick={() => act("/requests/" + remove, "DELETE")}>Yes, delete</button>
         </Dialog>
       )}
       <Toast message={message} />
-    </>
+    </div>
   );
 }
 export function Pager({ page, pages, setPage }: { page: number; pages: number; setPage: (p: number) => void }) {
