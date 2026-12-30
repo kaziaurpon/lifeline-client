@@ -4,7 +4,7 @@ import { api } from "@/lib/api";
 import { Toast } from "../ui";
 import { Pager, useLoad } from "../dashboard/requests";
 import { Dialog } from "../dashboard/dialog";
-import { Plus, Wallet } from "lucide-react";
+import { Check, Heart, Plus, Wallet } from "lucide-react";
 
 type Fund = { id: string; name: string; amount: number; date: string };
 
@@ -13,6 +13,7 @@ export function Funding({ dashboard = false }: { dashboard?: boolean }) {
   const [amount, setAmount] = useState("100");
   const [message, setMessage] = useState("");
   const [busy, setBusy] = useState(false);
+  const [showSuccess, setShowSuccess] = useState(false);
   const [showForm, setShowForm] = useState(false);
   const { data, error, load } = useLoad<{ items: Fund[]; total: number; totalAmount: number }>("/funding?page=" + page);
 
@@ -23,11 +24,17 @@ export function Funding({ dashboard = false }: { dashboard?: boolean }) {
     api("/funding/confirm", "POST", { sessionId })
       .then(() => {
         window.history.replaceState(null, "", window.location.pathname);
-        setMessage("Thank you. Your fund was saved.");
+        setShowSuccess(true);
         load();
       })
       .catch((e: Error) => setMessage("Could not confirm payment: " + e.message));
   }, [load]);
+
+  useEffect(() => {
+    if (!showSuccess) return;
+    const timer = window.setTimeout(() => setShowSuccess(false), 4000);
+    return () => window.clearTimeout(timer);
+  }, [showSuccess]);
 
   async function give(e: FormEvent) {
     e.preventDefault();
@@ -82,6 +89,18 @@ export function Funding({ dashboard = false }: { dashboard?: boolean }) {
         <button className="btn primary full" disabled={busy}>{busy ? "Opening checkout…" : "Continue to checkout"}</button>
       </form>
       </Dialog>}
+      {showSuccess && (
+        <div className="payment-success-wrap">
+          <div className="payment-success-card" role="status" aria-live="polite">
+            <div className="payment-success-icon"><Check size={25} strokeWidth={2.5} /></div>
+            <div>
+              <h2>Payment successful</h2>
+              <p>Thank you for supporting Lifeline.</p>
+            </div>
+            <Heart className="payment-success-heart" size={19} aria-hidden="true" />
+          </div>
+        </div>
+      )}
       <Toast message={message} />
     </div>
   );

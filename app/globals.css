@@ -1807,3 +1807,56 @@ tr:last-child td {
   .request-table td:first-child { font-size: 16px; }
   .request-detail-grid { grid-template-columns: 1fr; }
 }
+
+/* Brief confirmation after a funding payment is recorded */
+.payment-success-wrap {
+  position: fixed;
+  z-index: 50;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  pointer-events: none;
+}
+.payment-success-card {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  width: min(100%, 390px);
+  padding: 22px;
+  border: 1px solid #dfbfc4;
+  border-radius: 20px;
+  background: linear-gradient(135deg, #fffdf9, #f5e8e7);
+  box-shadow: 0 18px 55px rgba(23, 45, 58, 0.19);
+  animation: payment-card-in 240ms ease-out both;
+}
+.payment-success-icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--red);
+  color: white;
+}
+.payment-success-card h2 {
+  color: var(--ink);
+  font-size: 23px;
+}
+.payment-success-card p {
+  margin-top: 4px;
+  font-size: 14px;
+}
+.payment-success-heart {
+  margin-left: auto;
+  flex: none;
+  color: var(--red);
+}
+@keyframes payment-card-in {
+  from { opacity: 0; transform: translateY(8px) scale(.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .payment-success-card { animation: none; }
+}
