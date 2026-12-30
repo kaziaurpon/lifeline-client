@@ -1,7 +1,7 @@
 "use client";
 import { useState } from "react";
 import Link from "next/link";
-import { ArrowRight, Menu, X } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Menu, X } from "lucide-react";
 import { authClient } from "@/lib/auth-client";
 import { Dashboard } from "./dashboard/shell";
 import { Private, RequestDetails } from "./dashboard/requests";
@@ -47,37 +47,36 @@ function Footer() {
     <footer className="footer">
       <div className="wrap">
         <div className="footer-grid">
-          <div>
+          <div className="footer-intro">
             <Brand />
-            <p>Connecting donors and communities across Bangladesh.</p>
+            <p>Connecting blood donors and communities across Bangladesh.</p>
+            <a className="social-x" href="https://x.com/" target="_blank" rel="noreferrer" aria-label="Visit X (opens in a new tab)">
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true">
+                <path d="M18.9 2H22l-6.8 7.8L23.2 22h-6.3L12 14.6 5.5 22H2.3l7.3-8.4L1 2h6.5l4.5 6.8L18.9 2Zm-1.1 18h1.7L6.5 3.9H4.7L17.8 20Z" />
+              </svg>
+            </a>
           </div>
-          <div>
+          <nav aria-label="Footer explore" className="footer-links">
             <h3>Explore</h3>
             <Link href="/donation-requests">Donation requests</Link>
             <Link href="/search">Search donors</Link>
             <Link href="/funding">Funding</Link>
-          </div>
-          <div>
+          </nav>
+          <nav aria-label="Footer resources" className="footer-links">
             <h3>Resources</h3>
             <Link href="/login">Login</Link>
             <Link href="/register">Register</Link>
             <Link href="/eligibility">Donor guidance</Link>
             <Link href="/#contact">Contact us</Link>
-          </div>
-          <div>
-            <h3>Social</h3>
-            <a className="social-x" href="https://x.com/" target="_blank" rel="noreferrer" aria-label="Visit X">
-              <svg
-                viewBox="0 0 24 24"
-                width="19"
-                height="19"
-                fill="currentColor"
-                aria-hidden="true"
-              >
-                <path d="M18.9 2H22l-6.8 7.8L23.2 22h-6.3L12 14.6 5.5 22H2.3l7.3-8.4L1 2h6.5l4.5 6.8L18.9 2Zm-1.1 18h1.7L6.5 3.9H4.7L17.8 20Z" />
-              </svg>
-            </a>
-          </div>
+          </nav>
+          <aside className="footer-community">
+            <svg className="footer-pulse" viewBox="0 0 180 60" fill="none" aria-hidden="true">
+              <path d="M0 33h48l10-14 12 31 17-44 15 33 9-6h69" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+            <span>Community care</span>
+            <p>Find a blood request in your community.</p>
+            <Link href="/donation-requests">Browse requests <ArrowUpRight size={16} aria-hidden="true" /></Link>
+          </aside>
         </div>
         <div className="footer-bottom">
           <span>© 2026 Lifeline. Blood Donation Network.</span>
