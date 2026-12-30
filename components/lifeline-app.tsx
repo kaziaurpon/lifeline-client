@@ -3,8 +3,8 @@ import { useState } from "react";
 import Link from "next/link";
 import { ArrowRight, Menu, X } from "lucide-react";
 import { authClient } from "@/lib/auth-client";
-import { Profile } from "./dashboard/profile";
-import { Private, RequestForm, MyRequests, RequestDetails } from "./dashboard/requests";
+import { Dashboard } from "./dashboard/shell";
+import { Private, RequestForm, RequestDetails } from "./dashboard/requests";
 import { Brand } from "./brand";
 import { Home } from "./home";
 import { AuthForm } from "./public/auth-form";
@@ -74,6 +74,8 @@ function Footer() {
   );
 }
 export function LifelineApp({ path }: { path: string }) {
+  // The dashboard has its own sidebar instead of the public navbar.
+  if (path === "/dashboard" || path.startsWith("/dashboard/")) return <Dashboard path={path} />;
   let content: React.ReactNode;
   if (path === "/") content = <Home />;
   else if (path === "/donation-requests") content = <RequestCards />;
@@ -82,12 +84,8 @@ export function LifelineApp({ path }: { path: string }) {
   else if (path === "/login" || path === "/register") content = (
     <main className="wrap"><AuthForm register={path === "/register"} /></main>
   );
-  else if (path === "/dashboard" || path === "/dashboard/profile") content = <Profile />;
-  else if (path === "/dashboard/create-donation-request") content = <Private>{(user) => <RequestForm user={user} />}</Private>;
-  else if (path.startsWith("/dashboard/edit/")) content = <Private>{(user) => <RequestForm user={user} id={path.split("/")[3]} />}</Private>;
-  else if (path === "/dashboard/my-donation-requests") content = <Private>{() => <MyRequests />}</Private>;
   else if (path.startsWith("/requests/")) content = <Private>{(user) => <RequestDetails user={user} id={path.split("/")[2]} />}</Private>;
-  else if (path === "/funding" || path.startsWith("/dashboard") || path.startsWith("/requests/")) content = (
+  else if (path === "/funding" || path.startsWith("/requests/")) content = (
     <main className="wrap page narrow">
       <h1>Workspace unavailable</h1>
       <p>This page is not built yet.</p>

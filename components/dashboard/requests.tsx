@@ -20,11 +20,11 @@ export function Private({ children }: { children: (user: User) => React.ReactNod
   return <main className="wrap page narrow">{data ? children(data.user) : <p>{error ? "Please reload." : "Loading…"}</p>}</main>;
 }
 
-function useLoad<T>(path: string) {
+export function useLoad<T>(path: string) {
   const [data, setData] = useState<T>();
   const [error, setError] = useState("");
   const load = useCallback(() => {
-    api<T>(path).then(setData).catch((e: Error) => setError(e.message));
+    api<T>(path).then((d) => { setData(d); setError(""); }).catch((e: Error) => setError(e.message));
   }, [path]);
   useEffect(load, [load]);
   return { data, error, load };
@@ -88,13 +88,20 @@ function Fields({ user, initial, id }: { user: User; initial: typeof blank; id?:
   );
 }
 
-export function MyRequests() {
-  const { data, error, load } = useLoad<{ items: DonationRequest[] }>("/requests/mine");
+type Row = DonationRequest;
+export function RequestList({ user, scope }: { user: User; scope: "recent" | "mine" | "all" }) {
+  const [page, setPage] = useState(1);
+  const [status, setStatus] = useState("");
+  const path = scope === "recent" ? "/requests/mine?limit=3"
+    : `/requests/${scope}?page=${page}` + (status && `&status=${status}`);
+  const { data, error, load } = useLoad<{ items: Row[]; total: number }>(path);
   const [remove, setRemove] = useState("");
   const [message, setMessage] = useState("");
-  async function act(path: string, method: string, body?: unknown) {
+  // Volunteers on the All Requests page may only change the status.
+  const fullControl = scope !== "all" || user.role === "admin";
+  async function act(target: string, method: string, body?: unknown) {
     try {
-      await api(path, method, body);
+      await api(target, method, body);
       setMessage("Updated.");
       load();
     } catch (err) {
@@ -102,27 +109,46 @@ export function MyRequests() {
     }
     setRemove("");
   }
+  if (scope === "recent" && !data?.total) return error ? <p>{error}</p> : null;
+  const pages = Math.max(1, Math.ceil((data?.total ?? 0) / 10));
   return (
     <>
-      <h1>My donation requests</h1>
-      <Link className="btn primary" href="/dashboard/create-donation-request">New request</Link>
-      {!data ? <p>{error || "Loading…"}</p> : data.items.length === 0 ? <p>No requests yet.</p> : data.items.map((r) => (
-        <article className="request-card" key={r.id}>
-          <h2>{r.recipientName} · {r.bloodGroup}</h2>
-          <p>{r.upazila}, {r.district} · {formatDate(r.date)} · {formatTime(r.time)} · {r.status}</p>
-          {r.status === "inprogress" && <p>Donor: {r.donorName} ({r.donorEmail})</p>}
-          <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
-            <Link className="btn secondary" href={"/requests/" + r.id}>View</Link>
-            <Link className="btn secondary" href={"/dashboard/edit/" + r.id}>Edit</Link>
-            <button className="btn secondary" onClick={() => setRemove(r.id)}>Delete</button>
-            {r.status === "inprogress" && (["done", "canceled"] as const).map((status) => (
-              <button key={status} className="btn secondary" onClick={() => act(`/requests/${r.id}/status`, "PATCH", { status })}>
-                {status === "done" ? "Done" : "Cancel"}
-              </button>
-            ))}
-          </div>
-        </article>
-      ))}
+      <h2>{scope === "recent" ? "Recent requests" : scope === "mine" ? "My donation requests" : "All donation requests"}</h2>
+      {scope !== "recent" && (
+        <label>Filter by status{" "}
+          <select value={status} onChange={(e) => { setStatus(e.target.value); setPage(1); }}>
+            <option value="">All</option>
+            {["pending", "inprogress", "done", "canceled"].map((v) => <option key={v}>{v}</option>)}
+          </select>
+        </label>
+      )}
+      {!data ? <p>{error || "Loading…"}</p> : data.items.length === 0 ? <p>No requests found.</p> : (
+        <div className="table-scroll">
+          <table>
+            <thead><tr>{["Recipient", "Location", "Date", "Time", "Group", "Status", "Donor", "Actions"].map((h) => <th key={h}>{h}</th>)}</tr></thead>
+            <tbody>{data.items.map((r) => (
+              <tr key={r.id}>
+                <td>{r.recipientName}</td><td>{r.upazila}, {r.district}</td>
+                <td>{formatDate(r.date)}</td><td>{formatTime(r.time)}</td>
+                <td>{r.bloodGroup}</td><td>{r.status}</td>
+                <td>{r.status === "inprogress" ? <>{r.donorName}<br />{r.donorEmail}</> : "—"}</td>
+                <td><div className="table-actions">
+                  <Link href={"/requests/" + r.id}>View</Link>
+                  {fullControl && <Link href={"/dashboard/edit/" + r.id}>Edit</Link>}
+                  {fullControl && <button onClick={() => setRemove(r.id)}>Delete</button>}
+                  {r.status === "inprogress" && (["done", "canceled"] as const).map((next) => (
+                    <button key={next} onClick={() => act(`/requests/${r.id}/status`, "PATCH", { status: next })}>
+                      {next === "done" ? "Done" : "Cancel"}
+                    </button>
+                  ))}
+                </div></td>
+              </tr>
+            ))}</tbody>
+          </table>
+        </div>
+      )}
+      {scope !== "recent" && data && <Pager page={page} pages={pages} setPage={setPage} />}
+      {scope === "recent" && <Link className="btn secondary" href="/dashboard/my-donation-requests">View my all request</Link>}
       {remove && (
         <Dialog title="Delete this request?" close={() => setRemove("")}>
           <button className="btn primary" onClick={() => act("/requests/" + remove, "DELETE")}>Yes, delete</button>
@@ -130,6 +156,15 @@ export function MyRequests() {
       )}
       <Toast message={message} />
     </>
+  );
+}
+export function Pager({ page, pages, setPage }: { page: number; pages: number; setPage: (p: number) => void }) {
+  return (
+    <p className="table-actions">
+      <button disabled={page <= 1} onClick={() => setPage(page - 1)}>Previous</button>
+      <span>Page {page} of {pages}</span>
+      <button disabled={page >= pages} onClick={() => setPage(page + 1)}>Next</button>
+    </p>
   );
 }
 
