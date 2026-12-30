@@ -5,6 +5,7 @@ import { ArrowRight, Menu, X } from "lucide-react";
 import { authClient } from "@/lib/auth-client";
 import { Dashboard } from "./dashboard/shell";
 import { Private, RequestForm, RequestDetails } from "./dashboard/requests";
+import { Funding } from "./public/funding";
 import { Brand } from "./brand";
 import { Home } from "./home";
 import { AuthForm } from "./public/auth-form";
@@ -85,7 +86,8 @@ export function LifelineApp({ path }: { path: string }) {
     <main className="wrap"><AuthForm register={path === "/register"} /></main>
   );
   else if (path.startsWith("/requests/")) content = <Private>{(user) => <RequestDetails user={user} id={path.split("/")[2]} />}</Private>;
-  else if (path === "/funding" || path.startsWith("/requests/")) content = (
+  else if (path === "/funding") content = <Private>{() => <Funding />}</Private>;
+  else if (path.startsWith("/requests/")) content = (
     <main className="wrap page narrow">
       <h1>Workspace unavailable</h1>
       <p>This page is not built yet.</p>

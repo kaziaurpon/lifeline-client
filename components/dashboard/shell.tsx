@@ -8,6 +8,7 @@ import { Brand } from "../brand";
 import { ProfileForm } from "./profile";
 import { RequestForm, RequestList } from "./requests";
 import { AllUsers } from "./users";
+import { Overview } from "./overview";
 
 export function Dashboard({ path }: { path: string }) {
   const router = useRouter();
@@ -32,7 +33,7 @@ export function Dashboard({ path }: { path: string }) {
   if (path === "/dashboard") content = (
     <>
       <h1>Welcome, {user.name}</h1>
-      {!staff && <RequestList user={user} scope="recent" />}
+      {staff ? <Overview /> : <RequestList user={user} scope="recent" />}
     </>
   );
   else if (path === "/dashboard/profile") content = <ProfileForm key={user.id} user={user} />;
