@@ -117,7 +117,7 @@ export function RequestList({ user, scope, preview = false }: { user: User; scop
         <div><div className="dashboard-kicker">Your activity</div><h2>Your recent requests</h2></div>
         <Link className="dashboard-text-link" href="/dashboard/my-donation-requests">View all →</Link>
       </div> : <h2>{scope === "mine" ? "My donation requests" : "All donation requests"}</h2>}
-      {scope === "all" && !preview ? <div className="staff-filter-bar"><div className="tabs">{["", "pending", "inprogress", "done", "canceled"].map((v) => <button key={v} className={status === v ? "selected" : ""} onClick={() => { setStatus(v); setPage(1); }}>{({ "": "All", pending: "Pending", inprogress: "In progress", done: "Done", canceled: "Canceled" } as Record<string, string>)[v]}</button>)}</div><span>{data?.total ?? 0} requests</span></div> : scope !== "recent" && (
+      {scope === "all" && !preview ? <div className="staff-filter-bar"><div className="tabs">{["", "pending", "inprogress", "done", "canceled"].map((v) => <button key={v} className={status === v ? "selected" : ""} onClick={() => { setStatus(v); setPage(1); }}>{({ "": "All", pending: "Pending", inprogress: "In progress", done: "Done", canceled: "Canceled" } as Record<string, string>)[v]}</button>)}</div><span>{data?.total ?? 0} requests</span></div> : scope !== "recent" && !preview && (
         <label>Filter by status{" "}
           <select value={status} onChange={(e) => { setStatus(e.target.value); setPage(1); }}>
             <option value="">All</option>
@@ -126,7 +126,7 @@ export function RequestList({ user, scope, preview = false }: { user: User; scop
         </label>
       )}
       {!data ? <p>{error || "Loading…"}</p> : data.items.length === 0 ? <p>No requests found.</p> : (
-        <div className="table-scroll">
+        <div className="table-scroll request-table">
           <table>
             <thead><tr>{["Recipient", "Location", "Date & time", "Blood", "Status", "Actions"].map((h) => <th key={h}>{h}</th>)}</tr></thead>
             <tbody>{(preview ? data.items.slice(0, 3) : data.items).map((r) => (
@@ -201,9 +201,17 @@ export function RequestDetails({ user, id }: { user: User; id: string }) {
   ];
   return (
     <>
-      <h1>Request details</h1>
-      {rows.map(([label, value]) => <p key={label}><strong>{label}:</strong> {value}</p>)}
-      {r.status === "pending" && user.status === "active" && <button className="btn primary" onClick={() => setOpen(true)}>Donate</button>}
+      <div className="request-detail-heading">
+        <div><div className="dashboard-kicker">Donation request</div><h1>Request details</h1></div>
+        <span className="detail-blood">{r.bloodGroup}</span>
+      </div>
+      <section className="request-detail-grid" aria-label="Request information">
+        {rows.filter(([label]) => label !== "Blood group").map(([label, value]) =>
+          <div className={"request-detail-card" + (label === "Message" ? " detail-wide" : "")} key={label}>
+            <span>{label}</span><strong>{value}</strong>
+          </div>)}
+      </section>
+      {r.status === "pending" && user.status === "active" && <button className="btn primary detail-donate" onClick={() => setOpen(true)}>Donate</button>}
       {open && (
         <Dialog title="Confirm donation" close={() => setOpen(false)}>
           <form className="form-grid" onSubmit={donate}>

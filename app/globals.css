@@ -73,7 +73,7 @@ h2,
 }
 h1,
 h2 {
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: inherit;
   font-weight: 400;
   line-height: 1.12;
 }
@@ -1510,4 +1510,31 @@ tr:last-child td {
   .dashboard-account-name small { display: none; }
   .dashboard-account-name strong { max-width: 110px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .dashboard-breadcrumb { gap: 7px; }
+}
+
+/* Request details and small-screen tables */
+.request-detail-heading { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-bottom: 22px; }
+.request-detail-heading h1 { margin: 6px 0 0; }
+.detail-blood { display: grid; place-items: center; min-width: 72px; height: 72px; border-radius: 18px; background: #f5dddd; color: var(--red-dark); font-size: 30px; font-weight: 800; }
+.request-detail-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; }
+.request-detail-card { padding: 17px; border: 1px solid var(--line); border-radius: 12px; background: var(--white); overflow-wrap: anywhere; }
+.request-detail-card span, .request-detail-card strong { display: block; }
+.request-detail-card span { color: var(--muted); font-size: 13px; margin-bottom: 4px; }
+.request-detail-card.detail-wide { grid-column: 1 / -1; }
+.detail-donate { margin-top: 20px; }
+.request-table td small { display: block; color: var(--muted); font-size: 12px; margin-top: 4px; }
+@media (max-width: 700px) {
+  .dashboard .mobile-dash { width: 40px; height: 40px; padding: 0; align-items: center; justify-content: center; flex: none; }
+  .request-table { overflow: visible; border: 0; background: transparent; }
+  .request-table table, .request-table tbody, .request-table tr, .request-table td { display: block; width: 100%; }
+  .request-table thead { display: none; }
+  .request-table tr { padding: 14px; margin-bottom: 12px; background: var(--white); border: 1px solid var(--line); border-radius: 12px; }
+  .request-table td { padding: 5px 0; border: 0; }
+  .request-table td::before { display: inline-block; min-width: 76px; color: var(--muted); font-size: 12px; font-weight: 650; }
+  .request-table td:nth-child(2)::before { content: "Location"; }
+  .request-table td:nth-child(3)::before { content: "Date & time"; }
+  .request-table td:nth-child(4)::before { content: "Blood"; }
+  .request-table td:nth-child(5)::before { content: "Status"; }
+  .request-table td:first-child { font-size: 16px; }
+  .request-detail-grid { grid-template-columns: 1fr; }
 }

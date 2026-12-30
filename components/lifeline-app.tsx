@@ -55,15 +55,18 @@ function Footer() {
             <h3>Explore</h3>
             <Link href="/donation-requests">Donation requests</Link>
             <Link href="/search">Search donors</Link>
+            <Link href="/funding">Funding</Link>
           </div>
           <div>
             <h3>Resources</h3>
+            <Link href="/login">Login</Link>
+            <Link href="/register">Register</Link>
             <Link href="/eligibility">Donor guidance</Link>
             <Link href="/#contact">Contact us</Link>
           </div>
           <div>
             <h3>Social</h3>
-            <span className="social-x" aria-label="X logo">
+            <a className="social-x" href="https://x.com/" target="_blank" rel="noreferrer" aria-label="Visit X">
               <svg
                 viewBox="0 0 24 24"
                 width="19"
@@ -73,7 +76,7 @@ function Footer() {
               >
                 <path d="M18.9 2H22l-6.8 7.8L23.2 22h-6.3L12 14.6 5.5 22H2.3l7.3-8.4L1 2h6.5l4.5 6.8L18.9 2Zm-1.1 18h1.7L6.5 3.9H4.7L17.8 20Z" />
               </svg>
-            </span>
+            </a>
           </div>
         </div>
         <div className="footer-bottom">
