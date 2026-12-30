@@ -51,7 +51,7 @@ function Fields({ user, initial, id }: { user: User; initial: typeof blank; id?:
   const set = (key: keyof typeof blank) => (value: string) => setF((old) => ({ ...old, [key]: value }));
   const input = (key: keyof typeof blank, label: string, type = "text") => (
     <label className="full">{label}
-      <input required type={type} value={f[key]} onChange={(e) => set(key)(e.target.value)} />
+      <input required type={type} min={type === "date" ? new Date(Date.now() + 6 * 60 * 60 * 1000).toISOString().slice(0, 10) : undefined} value={f[key]} onChange={(e) => set(key)(e.target.value)} />
     </label>
   );
   async function submit(e: FormEvent) {
@@ -211,7 +211,7 @@ export function RequestDetails({ user, id }: { user: User; id: string }) {
             <span>{label}</span><strong>{value}</strong>
           </div>)}
       </section>
-      {r.status === "pending" && user.status === "active" && <button className="btn primary detail-donate" onClick={() => setOpen(true)}>Donate</button>}
+      {r.status === "pending" && user.status === "active" && r.requesterEmail !== user.email && <button className="btn primary detail-donate" onClick={() => setOpen(true)}>Donate</button>}
       {open && (
         <Dialog title="Confirm donation" close={() => setOpen(false)}>
           <form className="form-grid" onSubmit={donate}>
