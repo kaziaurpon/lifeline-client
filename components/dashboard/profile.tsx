@@ -22,6 +22,7 @@ export function ProfileForm({ user }: { user: User }) {
       const image = file ? await uploadAvatar(file) : undefined;
       const { error } = await authClient.updateUser({ name, bloodGroup: group, district, upazila, image });
       if (error) throw new Error(error.message);
+      setFile(undefined);
       setEditing(false);
       setMessage("Profile saved.");
     } catch (err) {

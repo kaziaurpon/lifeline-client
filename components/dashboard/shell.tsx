@@ -2,7 +2,7 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { Menu, LayoutDashboard, UserRound, Heart, Plus, Wallet, Users, ChevronDown, LogOut } from "lucide-react";
+import { Menu, X, LayoutDashboard, UserRound, Heart, Plus, Wallet, Users, ChevronDown, LogOut } from "lucide-react";
 import { authClient } from "@/lib/auth-client";
 import { Brand } from "../brand";
 import { ProfileForm } from "./profile";
@@ -86,7 +86,9 @@ export function Dashboard({ path }: { path: string }) {
   else if (path === "/dashboard/all-users") content = admin ? <AllUsers /> : denied;
   return (
     <div className="dashboard">
+      {open && <button className="dashboard-drawer-shade" aria-label="Close sidebar" onClick={() => setOpen(false)} />}
       <aside className={open ? "sidebar open" : "sidebar"}>
+        <button className="dashboard-drawer-close" aria-label="Close sidebar" onClick={() => setOpen(false)}><X size={20} /></button>
         <Brand />
         <div className="side-label">Workspace</div>
         <nav onClick={() => setOpen(false)}>
@@ -95,8 +97,8 @@ export function Dashboard({ path }: { path: string }) {
             return <Link key={href} href={href} className={path === href ? "active" : ""}><Icon size={18} />{label}</Link>;
           })}
           <Link href="/">Back to website</Link>
-          <button className="side-logout" onClick={async () => { await authClient.signOut(); window.location.assign("/"); }}>Logout</button>
         </nav>
+        <AccountMenu key={user.id} user={user} />
       </aside>
       <main className="dash-main">
         <header className="dashboard-topbar">
@@ -105,7 +107,6 @@ export function Dashboard({ path }: { path: string }) {
             <span>Workspace</span><span aria-hidden="true">/</span>
             <strong>{path === "/dashboard" ? "Overview" : links.find(([href]) => href === path)?.[1] || "Request"}</strong>
           </div>
-          <AccountMenu key={user.id} user={user} />
         </header>
         <div className="dashboard-content">{content}</div>
       </main>

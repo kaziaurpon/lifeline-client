@@ -20,9 +20,7 @@ export function DonorOverview({ user }: { user: User }) {
       <Link className="btn primary" href="/dashboard/create-donation-request"><Plus size={18} /> New request</Link>
     </div>
     <div className="donor-panels">
-      <section className="donor-activity" aria-label="Recent donation requests">
-        <RequestList user={user} scope="recent" />
-      </section>
+      <RequestList user={user} scope="recent" />
       <aside className="donor-actions">
         <div className="dashboard-kicker">Quick actions</div>
         <h2>Make a difference</h2>
