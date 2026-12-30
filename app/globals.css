@@ -458,7 +458,12 @@ p {
   text-decoration: underline;
   text-underline-offset: 4px;
 }
-.social-x {
+.footer-socials {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.social-link {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -467,6 +472,12 @@ p {
   width: 40px;
   height: 40px;
   border-radius: 50%;
+  transition: color 160ms ease, border-color 160ms ease, background 160ms ease;
+}
+.footer .social-link:hover {
+  border-color: #e5b4b6;
+  background: rgba(255, 255, 255, 0.08);
+  text-decoration: none;
 }
 .footer-community {
   position: relative;
