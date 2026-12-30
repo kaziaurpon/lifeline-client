@@ -414,7 +414,7 @@ p {
 }
 .footer .brand svg,
 .footer .brand-dot {
-  color: #f0a59c;
+  color: var(--red);
 }
 .footer-grid {
   display: grid;
