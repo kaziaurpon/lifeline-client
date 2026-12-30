@@ -106,11 +106,14 @@ export function DonorSearch() {
         <section className="results">
           <div className="section-heading">
             <h2>Search results</h2>
-            {results.length > 0 && (
-              <button className="btn secondary" onClick={pdf}>
-                <Download size={17} /> Download PDF
-              </button>
-            )}
+            <button
+              className="btn secondary pdf-download-btn"
+              onClick={pdf}
+              disabled={results.length === 0}
+              title={results.length === 0 ? "No donors to download" : "Download search results as PDF"}
+            >
+              <Download size={17} /> Download PDF
+            </button>
           </div>
           {results.length === 0 ? (
             <Empty title="No matching donors">
