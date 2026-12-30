@@ -368,28 +368,59 @@ p {
 .hero-note svg {
   color: var(--teal);
 }
-.hero-art {
-  border: 1px solid #cfb6ab;
-  border-radius: 15px;
+ .hero-art {
+  margin: 0;
+  padding: 8px;
+  min-width: 0;
+  border: 1px solid #d6b9af;
+  border-radius: 24px;
   overflow: hidden;
-  background: #edd9d0;
-  box-shadow: var(--shadow);
-  transform: translateZ(0);
+  background: linear-gradient(145deg, #f7e8e1, #ead1c8);
+  box-shadow: 0 22px 55px rgba(91, 45, 44, 0.12);
 }
-.hero-art > svg {
+.hero-art-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 13px 14px;
+  color: #75464b;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.hero-art-header span:first-child {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.hero-art-indicator {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--red);
+  box-shadow: 0 0 0 4px #e6c5be;
+}
+.hero-art-image {
+  display: flex;
+  justify-content: center;
+  overflow: hidden;
+  border: 1px solid #e1cfc7;
+  border-radius: 16px;
+  background: #f8f8f8;
+}
+.hero-donation-image {
+  display: block;
   width: 100%;
   height: auto;
-  display: block;
 }
 .art-caption {
-  height: 39px;
-  border-top: 1px solid #c8a89b;
-  background: #e7cfc3;
+  min-height: 38px;
   color: #664d48;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 0 18px;
+  padding: 4px 12px 0;
   font-size: 9px;
   letter-spacing: 0.17em;
   font-weight: 750;
