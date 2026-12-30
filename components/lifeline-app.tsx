@@ -2,6 +2,8 @@
 import { useState } from "react";
 import Link from "next/link";
 import { ArrowRight, Menu, X } from "lucide-react";
+import { authClient } from "@/lib/auth-client";
+import { Profile } from "./dashboard/profile";
 import { Brand } from "./brand";
 import { Home } from "./home";
 import { AuthForm } from "./public/auth-form";
@@ -12,11 +14,16 @@ import { Eligibility } from "./public/eligibility";
 
 function Header() {
   const [menu, setMenu] = useState(false);
+  const { data } = authClient.useSession();
   return <header className="site-header"><div className="wrap header-inner">
     <Brand />
     <nav className={menu ? "main-nav expanded" : "main-nav"} aria-label="Main navigation">
       <Link href="/donation-requests" onClick={() => setMenu(false)}>Donation Requests</Link>
-      <Link className="nav-login" href="/login" onClick={() => setMenu(false)}>Login <ArrowRight size={16} /></Link>
+      {data ? <>
+        <Link href="/funding" onClick={() => setMenu(false)}>Funding</Link>
+        <Link href="/dashboard" onClick={() => setMenu(false)}>Dashboard</Link>
+        <button type="button" className="btn secondary" onClick={async () => { await authClient.signOut(); window.location.assign("/"); }}>Logout</button>
+      </> : <Link className="nav-login" href="/login" onClick={() => setMenu(false)}>Login <ArrowRight size={16} /></Link>}
     </nav>
     <button className="mobile-toggle icon-button" aria-label="Toggle navigation" onClick={() => setMenu(!menu)}>
       {menu ? <X size={22} /> : <Menu size={22} />}
@@ -74,10 +81,11 @@ export function LifelineApp({ path }: { path: string }) {
   else if (path === "/login" || path === "/register") content = (
     <main className="wrap"><AuthForm register={path === "/register"} /></main>
   );
+  else if (path === "/dashboard" || path === "/dashboard/profile") content = <Profile />;
   else if (path === "/funding" || path.startsWith("/dashboard") || path.startsWith("/requests/")) content = (
     <main className="wrap page narrow">
       <h1>Workspace unavailable</h1>
-      <p>Account-backed workspace is not available in this build.</p>
+      <p>This page is not built yet.</p>
       <Link className="btn secondary" href="/">Back to home</Link>
     </main>
   );

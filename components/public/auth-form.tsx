@@ -2,6 +2,9 @@
 import { useState, type FormEvent } from "react";
 import { ArrowRight } from "lucide-react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { authClient } from "@/lib/auth-client";
+import { uploadAvatar } from "@/lib/upload-avatar";
 import { BloodSelect, LocationSelect, Toast } from "../ui";
 import { AvatarPicker } from "../avatar-picker";
 export function AuthForm({
@@ -13,11 +16,31 @@ export function AuthForm({
   const [upazila, setUpazila] = useState("");
   const [group, setGroup] = useState("");
   const [message, setMessage] = useState("");
-  function submit(e: FormEvent<HTMLFormElement>) {
+  const router = useRouter();
+  const [busy, setBusy] = useState(false);
+  async function submit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    setMessage(
-      "Account service is not connected in this build.",
-    );
+    const form = new FormData(e.currentTarget);
+    const email = String(form.get("email"));
+    const password = String(form.get("password"));
+    if (register && password !== form.get("confirm")) return setMessage("Invalid: passwords do not match.");
+    setBusy(true);
+    setMessage("");
+    try {
+      const avatar = form.get("avatar");
+      const { error } = register
+        ? await authClient.signUp.email({
+            email, password, name: String(form.get("name")),
+            bloodGroup: group, district, upazila,
+            image: avatar instanceof File && avatar.size ? await uploadAvatar(avatar) : undefined,
+          })
+        : await authClient.signIn.email({ email, password });
+      if (error) throw new Error(error.message);
+      router.push("/dashboard");
+    } catch (err) {
+      setMessage("Could not continue: " + (err as Error).message);
+      setBusy(false);
+    }
   }
   return (
     <div className="form-page">
@@ -80,7 +103,7 @@ export function AuthForm({
             />
           </label>
         )}
-        <button className="btn primary full">
+        <button className="btn primary full" disabled={busy}>
           {register ? "Create account" : "Login"} <ArrowRight size={17} />
         </button>
       </form>

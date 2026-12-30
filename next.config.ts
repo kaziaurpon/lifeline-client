@@ -4,11 +4,12 @@ const config: NextConfig = {
   images: { unoptimized: true },
   devIndicators: false,
   async rewrites() {
+    // Everything under /api goes to Express except the two Next.js routes
     return [
       {
-        source: "/api/:path*",
+        source: "/api/:path((?!auth/|avatar$).*)",
         destination:
-          (process.env.API_URL || "http://localhost:4000") + "/api/:path*",
+          (process.env.API_URL || "http://localhost:4000") + "/api/:path",
       },
     ];
   },
