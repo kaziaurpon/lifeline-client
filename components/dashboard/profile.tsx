@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useState, type FormEvent } from "react";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { authClient } from "@/lib/auth-client";
 import { uploadAvatar } from "@/lib/upload-avatar";
@@ -46,6 +47,10 @@ function ProfileForm({ user }: { user: User }) {
     <main className="wrap page narrow">
       <h1>Welcome, {user.name}</h1>
       <p>Role: {user.role} · Status: {user.status}</p>
+      <p style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
+        <Link className="btn secondary" href="/dashboard/my-donation-requests">My requests</Link>
+        <Link className="btn secondary" href="/dashboard/create-donation-request">Create request</Link>
+      </p>
       {!editing && <button className="btn secondary" type="button" onClick={() => setEditing(true)}>Edit</button>}
       <form className="form-grid" onSubmit={save}>
         <fieldset className="full form-grid" disabled={!editing} style={{ border: 0, padding: 0 }}>
