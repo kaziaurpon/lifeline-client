@@ -149,7 +149,7 @@ function Footer() {
   );
 }
 export function LifelineApp({ path }: { path: string }) {
-  if (path === "/dashboard" || path.startsWith("/dashboard/")) return <><Header key={path} path={path} revealOnScroll /><Dashboard path={path} /></>;
+  if (path === "/dashboard" || path.startsWith("/dashboard/")) return <><Header key={path} path={path} revealOnScroll /><Dashboard path={path} /><Chat /></>;
   let content: React.ReactNode;
   if (path === "/") content = <Home />;
   else if (path === "/donation-requests") content = <RequestCards />;
