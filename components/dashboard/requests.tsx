@@ -125,8 +125,8 @@ export function RequestList({ user, scope, preview = false }: { user: User; scop
   const { data, error, load } = useLoad<{ items: Row[]; total: number }>(path);
   const [remove, setRemove] = useState("");
   const [message, setMessage] = useState("");
-  // Volunteers on the All Requests page may only change the status.
-  const fullControl = scope !== "all" || user.role === "admin";
+  const volunteerStatusControl = user.role === "volunteer" && (scope === "all" || scope === "recent");
+  const fullControl = user.role !== "volunteer" && (scope !== "all" || user.role === "admin");
   async function act(target: string, method: string, body?: unknown) {
     try {
       await api(target, method, body);
@@ -160,17 +160,19 @@ export function RequestList({ user, scope, preview = false }: { user: User; scop
               <tr key={r.id}>
                 <td><strong>{r.recipientName}</strong><small>By {r.requesterName}</small></td><td>{r.upazila}, {r.district}</td>
                 <td>{formatDate(r.date)}<small>{formatTime(r.time)}</small></td>
-                <td><span className="staff-blood">{r.bloodGroup}</span></td><td><span className={"staff-status " + r.status}>{r.status === "inprogress" ? "In progress" : r.status}</span>{r.status === "inprogress" && <small>{r.donorName}<br />{r.donorEmail}</small>}</td>
+                <td><span className="staff-blood">{r.bloodGroup}</span></td><td><span className={"staff-status " + r.status}>{r.status === "inprogress" ? "In progress" : r.status}</span>{r.status === "inprogress" && <small>{r.donorName || "—"}<br />{r.donorEmail || "—"}</small>}</td>
                 <td><div className="table-actions">
                   <Link href={"/requests/" + r.id}>View</Link>
                   {fullControl && <Link href={"/dashboard/edit/" + r.id}>Edit</Link>}
                   {fullControl && <button onClick={() => setRemove(r.id)}>Delete</button>}
-                  {scope === "all" && !fullControl ? (
+                  {volunteerStatusControl ? (
                     <select className="staff-status-select" aria-label={`Status for ${r.recipientName}`}
-                      value={r.status} disabled={r.status !== "inprogress"}
+                      value={r.status}
                       onChange={e => act(`/requests/${r.id}/status`, "PATCH", { status: e.target.value })}>
-                      <option value={r.status}>{r.status === "inprogress" ? "In progress" : r.status[0].toUpperCase() + r.status.slice(1)}</option>
-                      {r.status === "inprogress" && <><option value="done">Done</option><option value="canceled">Canceled</option></>}
+                      <option value="pending">Pending</option>
+                      <option value="inprogress">In progress</option>
+                      <option value="done">Done</option>
+                      <option value="canceled">Canceled</option>
                     </select>
                   ) : r.status === "inprogress" && (["done", "canceled"] as const).map((next) => (
                     <button key={next} onClick={() => act(`/requests/${r.id}/status`, "PATCH", { status: next })}>
