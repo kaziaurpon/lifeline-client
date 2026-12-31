@@ -25,7 +25,7 @@ function Header({ path, revealOnScroll = false }: { path: string; revealOnScroll
     function handleScroll() {
       const currentY = window.scrollY;
       if (Math.abs(currentY - previousY) < 4) return;
-      if (currentY < previousY) setRevealed(true);
+      setRevealed(currentY < previousY);
       previousY = currentY;
     }
     window.addEventListener("scroll", handleScroll, { passive: true });
