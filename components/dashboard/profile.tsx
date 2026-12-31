@@ -1,5 +1,6 @@
 "use client";
 import { useState, type FormEvent } from "react";
+import { Pencil } from "lucide-react";
 import { authClient } from "@/lib/auth-client";
 import { uploadAvatar } from "@/lib/upload-avatar";
 import { AvatarPicker } from "../avatar-picker";
@@ -32,9 +33,11 @@ export function ProfileForm({ user }: { user: User }) {
 
   return (
     <>
-      <h1>My profile</h1>
+      <div className="profile-heading">
+        <h1>My profile</h1>
+        {!editing && <button className="btn primary profile-edit-button" type="button" onClick={() => setEditing(true)}><Pencil size={16} aria-hidden="true" /> Edit</button>}
+      </div>
       <p>Role: {user.role} · Status: {user.status}</p>
-      {!editing && <button className="btn secondary" type="button" onClick={() => setEditing(true)}>Edit</button>}
       <form className="form-grid" onSubmit={save}>
         <fieldset className="full form-grid" disabled={!editing} style={{ border: 0, padding: 0 }}>
           <div className="full"><AvatarPicker value={user.image ?? undefined} disabled={!editing} onChange={setFile} /></div>

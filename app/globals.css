@@ -753,6 +753,19 @@ p {
 .dash-main h1 {
   margin: 12px 0;
 }
+.profile-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+.profile-heading h1 {
+  min-width: 0;
+}
+.profile-edit-button {
+  flex: none;
+  border-radius: 12px;
+}
 .lead,
 .form-page > p {
   font-size: 17px;
