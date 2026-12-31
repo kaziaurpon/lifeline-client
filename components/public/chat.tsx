@@ -5,7 +5,7 @@ import { Send, X } from "lucide-react";
 function GuideMascot({ className = "" }: { className?: string }) {
   return (
     <svg className={`guide-mascot ${className}`} viewBox="0 0 48 54" fill="none" aria-hidden="true">
-      <path d="M24 8C20 15 9.5 26 9.5 35.2A14.5 14.5 0 0 0 24 49.7a14.5 14.5 0 0 0 14.5-14.5C38.5 26 28 15 24 8Z" fill="var(--red)" stroke="var(--red-dark)" strokeWidth="1.6" />
+      <path d="M24 8C20 15 9.5 26 9.5 35.2A14.5 14.5 0 0 0 24 49.7a14.5 14.5 0 0 0 14.5-14.5C38.5 26 28 15 24 8Z" fill="#ff1e2d" stroke="var(--red-dark)" strokeWidth="1.6" />
       <path d="M24 8V4.5" stroke="var(--white)" strokeWidth="2" strokeLinecap="round" />
       <path d="m24 1.5 1.1 2.2 2.4.4-1.8 1.7.4 2.4L24 7.1l-2.1 1.1.4-2.4-1.8-1.7 2.4-.4L24 1.5Z" fill="#f2c985" />
       <g className="guide-mascot-eyes">
