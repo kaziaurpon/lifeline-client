@@ -66,7 +66,7 @@ function Header({ path, revealOnScroll = false }: { path: string; revealOnScroll
     <Brand />
     <nav className={menu ? "main-nav expanded" : "main-nav"} aria-label="Main navigation">
       <Link className="nav-pill" href="/donation-requests" aria-current={path === "/donation-requests" ? "page" : undefined} onClick={() => setMenu(false)}><HeartPulse size={16} aria-hidden="true" /> Donation Requests</Link>
-      {!data && <Link className="nav-pill" href="/search" aria-current={path === "/search" ? "page" : undefined} onClick={() => setMenu(false)}><Search size={16} aria-hidden="true" /> Find a donor</Link>}
+      <Link className="nav-pill" href="/search" aria-current={path === "/search" ? "page" : undefined} onClick={() => setMenu(false)}><Search size={16} aria-hidden="true" /> Find a donor</Link>
       {data && <Link className="nav-pill" href="/funding" aria-current={path === "/funding" ? "page" : undefined} onClick={() => setMenu(false)}><Wallet size={16} aria-hidden="true" /> Funding</Link>}
     </nav>
     <div className={`header-tools${data ? "" : " logged-out-tools"}`}>

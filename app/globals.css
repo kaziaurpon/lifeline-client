@@ -263,22 +263,22 @@ p {
 }
 .main-nav {
   display: flex;
-  gap: 5px;
+  gap: 4px;
   align-items: center;
-  padding: 5px;
+  padding: 4px;
   border: 1px solid #e0c8ca;
   border-radius: 999px;
   background: rgba(255, 253, 249, 0.68);
   box-shadow: 0 3px 12px rgba(128, 21, 43, 0.045);
-  font-size: 14px;
+  font-size: 13px;
   font-weight: 650;
 }
 .nav-pill {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
-  padding: 9px 16px;
+  gap: 6px;
+  padding: 8px 12px;
   border: 1px solid #dfbfc4;
   border-radius: 999px;
   color: var(--red);
