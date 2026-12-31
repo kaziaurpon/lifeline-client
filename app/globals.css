@@ -467,6 +467,7 @@ p {
   box-shadow: 0 0 0 4px #e6c5be;
 }
 .hero-art-image {
+  position: relative;
   display: flex;
   justify-content: center;
   overflow: hidden;
@@ -474,7 +475,19 @@ p {
   border-radius: 17px;
   background: #f5e8e7;
 }
+.hero-art-image-fallback {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(14px, 5vw, 26px);
+  background: radial-gradient(ellipse at center, #f8d9d8 0%, #f5e8e7 72%);
+  font-size: clamp(26px, 6vw, 38px);
+}
 .hero-donation-image {
+  position: relative;
+  z-index: 1;
   display: block;
   width: 100%;
   height: auto;

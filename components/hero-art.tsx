@@ -10,11 +10,15 @@ export function HeroArt() {
         <span className="hero-art-indicator" />
       </div>
       <div className="hero-art-image">
+        <div className="hero-art-image-fallback" aria-hidden="true">
+          <span>🩸</span>
+          <span>❤️</span>
+          <span>🏥</span>
+        </div>
         <Image
           src={donationArtwork}
           alt="Illustration of hands holding a blood donation bag beside a heart"
           preload
-          placeholder="blur"
           sizes="(max-width: 760px) 92vw, 440px"
           className="hero-donation-image"
         />
