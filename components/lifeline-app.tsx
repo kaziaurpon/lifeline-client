@@ -14,10 +14,23 @@ import { RequestCards } from "./public/request-board";
 import { DonorSearch } from "./public/donor-search";
 import { Eligibility } from "./public/eligibility";
 
-function Header({ path }: { path: string }) {
+function Header({ path, revealOnScroll = false }: { path: string; revealOnScroll?: boolean }) {
   const [menu, setMenu] = useState(false);
+  const [revealed, setRevealed] = useState(false);
   const accountRef = useRef<HTMLDetailsElement>(null);
   const { data } = authClient.useSession();
+  useEffect(() => {
+    if (!revealOnScroll) return;
+    let previousY = window.scrollY;
+    function handleScroll() {
+      const currentY = window.scrollY;
+      if (Math.abs(currentY - previousY) < 4) return;
+      setRevealed(currentY < previousY);
+      previousY = currentY;
+    }
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, [revealOnScroll]);
   useEffect(() => {
     function closeOutside(event: PointerEvent) {
       if (accountRef.current && !accountRef.current.contains(event.target as Node)) {
@@ -37,7 +50,7 @@ function Header({ path }: { path: string }) {
       document.removeEventListener("keydown", closeOnEscape);
     };
   }, []);
-  return <header className="site-header"><div className={`wrap header-inner${data ? "" : " logged-out-header"}`}>
+  return <header className={`site-header${revealOnScroll ? " dashboard-scroll-header" : ""}`} data-revealed={revealOnScroll ? revealed : undefined}><div className={`wrap header-inner${data ? "" : " logged-out-header"}`}>
     <Brand />
     <nav className={menu ? "main-nav expanded" : "main-nav"} aria-label="Main navigation">
       <Link className="nav-pill" href="/donation-requests" aria-current={path === "/donation-requests" ? "page" : undefined} onClick={() => setMenu(false)}><HeartPulse size={16} aria-hidden="true" /> Donation Requests</Link>
@@ -126,7 +139,7 @@ function Footer() {
   );
 }
 export function LifelineApp({ path }: { path: string }) {
-  if (path === "/dashboard" || path.startsWith("/dashboard/")) return <><Header path={path} /><Dashboard path={path} /></>;
+  if (path === "/dashboard" || path.startsWith("/dashboard/")) return <><Header key={path} path={path} revealOnScroll /><Dashboard path={path} /></>;
   let content: React.ReactNode;
   if (path === "/") content = <Home />;
   else if (path === "/donation-requests") content = <RequestCards />;

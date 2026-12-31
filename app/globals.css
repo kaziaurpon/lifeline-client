@@ -101,6 +101,44 @@ p {
   position: relative;
   z-index: 5;
 }
+.site-header.dashboard-scroll-header {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 20;
+  box-shadow: 0 8px 24px rgba(48, 24, 27, .12);
+  transform: translateY(-105%);
+  visibility: hidden;
+  pointer-events: none;
+  transition: transform .22s ease, visibility .22s ease;
+}
+.site-header.dashboard-scroll-header[data-revealed="true"] {
+  transform: translateY(0);
+  visibility: visible;
+  pointer-events: auto;
+}
+.site-header.dashboard-scroll-header .header-inner {
+  transition: height .22s ease;
+}
+.site-header.dashboard-scroll-header[data-revealed="true"] .header-inner {
+  height: 66px;
+}
+.site-header.dashboard-scroll-header[data-revealed="true"] .brand {
+  font-size: 26px;
+}
+.site-header.dashboard-scroll-header[data-revealed="true"] .brand svg {
+  width: 34px;
+  height: 34px;
+}
+.site-header.dashboard-scroll-header[data-revealed="true"] .main-nav {
+  font-size: 13px;
+}
+.site-header.dashboard-scroll-header[data-revealed="true"] .nav-pill {
+  padding: 7px 12px;
+}
+.site-header.dashboard-scroll-header[data-revealed="true"] .header-avatar {
+  width: 34px;
+  height: 34px;
+}
 .header-inner {
   height: 84px;
   display: grid;
