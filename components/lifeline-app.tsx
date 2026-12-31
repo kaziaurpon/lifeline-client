@@ -22,11 +22,22 @@ function Header({ path, revealOnScroll = false }: { path: string; revealOnScroll
   useEffect(() => {
     if (!revealOnScroll) return;
     let previousY = window.scrollY;
+    let previousDirection: "up" | "down" | null = null;
+    let directionDistance = 0;
     function handleScroll() {
       const currentY = window.scrollY;
-      if (Math.abs(currentY - previousY) < 4) return;
-      setRevealed(currentY < previousY);
+      const delta = currentY - previousY;
       previousY = currentY;
+      const distance = Math.abs(delta);
+      if (distance < 2) return;
+      const direction = delta < 0 ? "up" : "down";
+      if (direction !== previousDirection) {
+        previousDirection = direction;
+        directionDistance = 0;
+      }
+      directionDistance += distance;
+      if (direction === "up" && directionDistance >= 12) setRevealed(true);
+      if (direction === "down" && directionDistance >= 24) setRevealed(false);
     }
     window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
