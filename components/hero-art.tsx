@@ -11,9 +11,14 @@ export function HeroArt() {
       </div>
       <div className="hero-art-image">
         <div className="hero-art-image-fallback" aria-hidden="true">
-          <span>🩸</span>
-          <span>❤️</span>
-          <span>🏥</span>
+          <span className="fallback-orbit" />
+          <span className="fallback-motif fallback-motif-drop">🩸</span>
+          <span className="fallback-motif fallback-motif-heart">❤️</span>
+          <span className="fallback-motif fallback-motif-hospital">🏥</span>
+          <span className="fallback-plus fallback-plus-one">+</span>
+          <span className="fallback-plus fallback-plus-two">+</span>
+          <span className="fallback-label">A little care goes a long way</span>
+          <span className="fallback-caption">DONOR <i /> HOPE <i /> COMMUNITY</span>
         </div>
         <Image
           src={donationArtwork}
