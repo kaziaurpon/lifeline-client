@@ -734,6 +734,20 @@ p {
   padding-block: 50px 80px;
   min-height: 55vh;
 }
+.public-request-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 24px;
+}
+.public-request-heading .lead {
+  margin-bottom: 0;
+}
+.public-create-request {
+  flex: none;
+  border-radius: 12px;
+}
 .page h1,
 .form-page h1,
 .dash-main h1 {
@@ -1438,6 +1452,11 @@ tr:last-child td {
   }
   .section-heading {
     display: block;
+  }
+  .public-request-heading {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 16px;
   }
   .section-heading > p {
     margin-top: 8px;

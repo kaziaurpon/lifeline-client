@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { ArrowRight, MapPin, CalendarDays, Clock, Droplet } from "lucide-react";
+import { ArrowRight, MapPin, CalendarDays, Clock, Droplet, Plus } from "lucide-react";
 import { Empty, formatDate, formatTime } from "../ui";
 import { Badge } from "../ui/badge";
 import type { DonationRequest } from "@/lib/types";
@@ -37,13 +37,20 @@ export function RequestCards() {
   const visibleItems = items;
   return (
     <main className="wrap page">
-      <div className="eyebrow">
-        <span className="eyebrow-line" /> COMMUNITY BOARD
+      <div className="public-request-heading">
+        <div>
+          <div className="eyebrow">
+            <span className="eyebrow-line" /> COMMUNITY BOARD
+          </div>
+          <h1>Donation requests</h1>
+          <p className="lead">
+            Explore pending requests from the Lifeline community.
+          </p>
+        </div>
+        <Link className="btn primary public-create-request" href="/dashboard/create-donation-request">
+          <Plus size={18} aria-hidden="true" /> Create a request
+        </Link>
       </div>
-      <h1>Donation requests</h1>
-      <p className="lead">
-        Explore pending requests from the Lifeline community.
-      </p>
       {state === "loading" ? (
         <div className="cards-grid" role="status" aria-label="Loading donation requests">
           {[1, 2, 3].map((n) => (
