@@ -102,18 +102,20 @@ p {
   z-index: 5;
 }
 .site-header.dashboard-scroll-header {
-  position: fixed;
-  inset: 0 0 auto;
-  z-index: 20;
-  box-shadow: 0 8px 24px rgba(48, 24, 27, .12);
-  transform: translateY(-105%);
+  position: relative;
+  z-index: 5;
+  max-height: 0;
+  overflow: hidden;
   visibility: hidden;
+  opacity: 0;
   pointer-events: none;
-  transition: transform .22s ease, visibility .22s ease;
+  border-bottom: 0;
+  transition: max-height .22s ease, opacity .18s ease, visibility .22s ease;
 }
 .site-header.dashboard-scroll-header[data-revealed="true"] {
-  transform: translateY(0);
+  max-height: 72px;
   visibility: visible;
+  opacity: 1;
   pointer-events: auto;
 }
 .site-header.dashboard-scroll-header .header-inner {
