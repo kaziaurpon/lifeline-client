@@ -13,8 +13,9 @@ export function HeroArt() {
         <Image
           src={donationArtwork}
           alt="Illustration of hands holding a blood donation bag beside a heart"
-          unoptimized
           preload
+          placeholder="blur"
+          sizes="(max-width: 760px) 92vw, 440px"
           className="hero-donation-image"
         />
       </div>
