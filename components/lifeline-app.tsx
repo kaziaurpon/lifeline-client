@@ -36,7 +36,9 @@ function Header({ path, revealOnScroll = false }: { path: string; revealOnScroll
         directionDistance = 0;
       }
       directionDistance += distance;
-      if (direction === "up" && directionDistance >= 12 && currentY <= 12) setRevealed(true);
+      if (directionDistance >= 8) {
+        setRevealed(direction === "up");
+      }
     }
     window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
