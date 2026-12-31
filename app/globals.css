@@ -840,6 +840,45 @@ p {
 .date-time-picker {
   cursor: pointer;
 }
+.date-time-control {
+  position: relative;
+  display: block;
+}
+.date-time-control input {
+  min-height: 48px;
+  padding-right: 44px;
+  color: var(--ink);
+  color-scheme: light;
+  accent-color: var(--red);
+}
+.date-time-control input::-webkit-calendar-picker-indicator {
+  opacity: 0;
+  width: 30px;
+  height: 100%;
+  cursor: pointer;
+}
+.date-time-control > svg {
+  position: absolute;
+  right: 13px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--muted);
+  pointer-events: none;
+}
+.date-time-control input:focus-visible + svg {
+  color: var(--red);
+}
+.date-time-control input::-webkit-datetime-edit,
+.date-time-control input::-webkit-datetime-edit-fields-wrapper,
+.date-time-control input::-webkit-datetime-edit-text,
+.date-time-control input::-webkit-datetime-edit-month-field,
+.date-time-control input::-webkit-datetime-edit-day-field,
+.date-time-control input::-webkit-datetime-edit-year-field,
+.date-time-control input::-webkit-datetime-edit-hour-field,
+.date-time-control input::-webkit-datetime-edit-minute-field,
+.date-time-control input::-webkit-datetime-edit-ampm-field {
+  color: var(--ink);
+}
 input,
 select,
 textarea {

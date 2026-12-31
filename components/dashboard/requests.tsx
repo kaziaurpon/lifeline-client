@@ -2,7 +2,7 @@
 import { useCallback, useEffect, useRef, useState, type FormEvent, type MouseEvent } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { ArrowLeft } from "lucide-react";
+import { ArrowLeft, CalendarDays, Clock3 } from "lucide-react";
 import { authClient } from "@/lib/auth-client";
 import { api } from "@/lib/api";
 import type { DonationRequest } from "@/lib/types";
@@ -94,11 +94,17 @@ function Fields({ user, initial, id }: { user: User; initial: typeof blank; id?:
         <label className="full">Blood group<BloodSelect value={f.bloodGroup} onChange={set("bloodGroup")} /></label>
         <label className="full date-time-picker" onClick={(event) => openPicker(dateInput.current, event)}>
           Donation date
-          <input ref={dateInput} required type="date" min={new Date(Date.now() + 6 * 60 * 60 * 1000).toISOString().slice(0, 10)} value={f.date} onChange={(e) => set("date")(e.target.value)} />
+          <span className="date-time-control">
+            <input ref={dateInput} required type="date" min={new Date(Date.now() + 6 * 60 * 60 * 1000).toISOString().slice(0, 10)} value={f.date} onChange={(e) => set("date")(e.target.value)} />
+            <CalendarDays size={18} aria-hidden="true" />
+          </span>
         </label>
         <label className="full date-time-picker" onClick={(event) => openPicker(timeInput.current, event)}>
           Donation time
-          <input ref={timeInput} required type="time" value={f.time} onChange={(e) => set("time")(e.target.value)} />
+          <span className="date-time-control">
+            <input ref={timeInput} required type="time" value={f.time} onChange={(e) => set("time")(e.target.value)} />
+            <Clock3 size={18} aria-hidden="true" />
+          </span>
         </label>
         <label className="full">Why is blood needed?
           <textarea required minLength={5} rows={4} value={f.message} onChange={(e) => set("message")(e.target.value)} />
